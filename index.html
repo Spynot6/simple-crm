@@ -152,10 +152,6 @@
   .empty .big{font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:6px}
   .empty .btn{margin-top:14px}
 
-  .howto{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-  .howto h2{margin:0 0 10px;font-size:1.05rem}
-  .howto ol{margin:0;padding-inline-start:22px;color:var(--muted);display:grid;gap:6px;font-size:.95rem}
-  .howto b{color:var(--ink)}
 
   /* Modals */
   .overlay{
@@ -225,10 +221,6 @@
       <p class="sub">تابع عملاءك ومراحل البيع والمتابعات من مكان واحد.</p>
     </div>
     <div class="top-actions">
-      <button class="btn" id="downloadBtn" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
-        تنزيل ملف HTML
-      </button>
       <button class="btn primary" id="addBtn" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         إضافة عميل
@@ -282,17 +274,6 @@
     <button class="btn primary" id="emptyAddBtn" type="button">إضافة أول عميل</button>
   </div>
 
-  <section class="howto" id="howto">
-    <h2>ازاي تستخدم الملف المنزّل؟</h2>
-    <ol>
-      <li>دوس <b>«تنزيل ملف HTML»</b> فوق، هينزل ملف اسمه <b>CRM.html</b>.</li>
-      <li>افتحه بأي متصفح على الكمبيوتر أو الموبايل — بيشتغل من غير إنترنت.</li>
-      <li>البيانات اللي تضيفها بتتحفظ تلقائياً <b>في نفس المتصفح على نفس الجهاز</b>، فافتح الملف دايماً من نفس المتصفح.</li>
-      <li>كل فترة دوس <b>«نسخة احتياطية»</b> واحفظ الملف في مكان آمن، وتقدر ترجّعه بـ«استيراد نسخة» لو غيّرت الجهاز.</li>
-      <li>زر <b>«اتصال»</b> على الموبايل بيفتح الاتصال على طول. على الكمبيوتر، الاتصال محتاج تطبيق مكالمات مربوط بموبايلك (زي Phone Link) — ولو مفيش، الزر بينسخ رقم العميل عشان تلزقه وتتصل من موبايلك.</li>
-      <li>لتنبيهات سطح المكتب: افتح الملف المنزّل ودوس <b>«تفعيل الإشعارات»</b> ووافق على إذن المتصفح، وخلي تبويب الملف مفتوح (حتى لو في الخلفية) عشان إشعار المتابعة يظهر في ميعاده. لو قفلت المتصفح خالص، الإشعار هيظهر أول ما تفتح الملف تاني.</li>
-    </ol>
-  </section>
 </div>
 
 <!-- Add / edit customer -->
@@ -527,7 +508,7 @@
     var btn = $("notifBtn"), testBtn = $("notifTestBtn");
     bar.classList.remove("on","blocked");
     if (!notifSupported()) {
-      status.textContent = "المتصفح ده مش بيدعم إشعارات سطح المكتب — جرّب تفتح الملف في Chrome أو Edge على الكمبيوتر.";
+      status.textContent = "المتصفح ده مش بيدعم إشعارات سطح المكتب — جرّب تفتح الصفحة في Chrome أو Edge على الكمبيوتر.";
       btn.hidden = true; testBtn.hidden = true;
     } else if (Notification.permission === "granted") {
       bar.classList.add("on");
@@ -601,10 +582,10 @@
     try {
       var p = Notification.requestPermission(done);
       if (p && p.catch) p.catch(function(){
-        toast("الإشعارات بتشتغل من الملف المنزّل على الكمبيوتر — نزّل الملف وفعّلها من هناك.");
+        toast("المتصفح رفض تفعيل الإشعارات هنا — جرّب تفتح الصفحة في Chrome أو Edge على الكمبيوتر.");
       });
     } catch(e){
-      toast("الإشعارات بتشتغل من الملف المنزّل على الكمبيوتر — نزّل الملف وفعّلها من هناك.");
+      toast("المتصفح رفض تفعيل الإشعارات هنا — جرّب تفتح الصفحة في Chrome أو Edge على الكمبيوتر.");
     }
   });
 
@@ -630,11 +611,9 @@
 
   /* ---------- Mode note ---------- */
   if (IS_FILE) {
-    $("downloadBtn").hidden = true;
-    $("howto").hidden = true;
     $("modeNote").innerHTML = "<b>شغال من ملفك ✓</b><span>بياناتك بتتحفظ تلقائياً في المتصفح ده على الجهاز ده. خد «نسخة احتياطية» كل فترة عشان تبقى في الأمان لو غيّرت الجهاز أو مسحت بيانات المتصفح.</span>";
   } else {
-    $("modeNote").innerHTML = "<b>دي نسخة للتجربة والتنزيل</b><span>جرّب تضيف عملاء هنا، وبعدين دوس «تنزيل ملف HTML» وافتح الملف من جهازك — هناك بياناتك هتتحفظ في متصفحك وتفضل موجودة كل مرة تفتحه.</span>";
+    $("modeNote").innerHTML = "<b>نسخة تجريبية</b><span>جرّب تضيف عملاء وتتابعهم هنا. البيانات في النسخة دي بتفضل موجودة طول ما الصفحة مفتوحة بس، فخد «نسخة احتياطية» قبل ما تقفلها لو عايز تحتفظ بيها.</span>";
   }
 
   /* ---------- Rendering ---------- */
@@ -957,24 +936,6 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   }
 
-  $("downloadBtn").addEventListener("click", function(){
-    var clone = document.documentElement.cloneNode(true);
-    clone.querySelectorAll(".overlay").forEach(function(ov){ ov.classList.remove("open"); });
-    ["list","dueList","logList","detailMeta","chips"].forEach(function(id){
-      var el = clone.querySelector("#" + id);
-      if (el) el.innerHTML = "";
-    });
-    var toastEl = clone.querySelector("#toast");
-    if (toastEl) { toastEl.classList.remove("show"); toastEl.querySelector("span").textContent = ""; }
-    var searchEl = clone.querySelector("#searchInput");
-    if (searchEl) searchEl.removeAttribute("value");
-    var titleEl = clone.querySelector("title");
-    if (titleEl) titleEl.textContent = "CRM بسيط";
-    var notifStatusEl = clone.querySelector("#notifStatus");
-    if (notifStatusEl) notifStatusEl.textContent = "";
-    downloadBlob("<!doctype html>\n" + clone.outerHTML, "CRM.html", "text/html;charset=utf-8");
-    toast("نزل ملف CRM.html — افتحه في المتصفح وابدأ ✓");
-  });
 
   $("csvBtn").addEventListener("click", function(){
     if (!customers.length) { toast("مفيش عملاء لسه عشان تصدّرهم."); return; }
