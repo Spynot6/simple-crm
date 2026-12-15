@@ -4,44 +4,44 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#100c09" />
+<meta name="theme-color" content="#0a130e" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <title>CRM بسيط</title>
 <style>
-  /* Geometric wood identity, inspired by the reference photo:
-     interlocking faceted timber panels in copper and warm brown,
-     blue-charcoal panels between them, deep shadows in the seams. */
+  /* Deep-green crumpled-linen identity, inspired by the reference photo:
+     near-black forest green in the shadows, a touch lighter at the centre,
+     soft folds, and one small pale leaf sprig. */
   :root{
-    --bg:#120e0b; --surface:#211913; --surface2:#2a2018; --ink:#fff4e3; --muted:#d9c0a6;
-    --line:rgba(208,132,66,.42); --accent:#d98a44; --accent-ink:#221105; --accent-soft:#3d2412;
-    --amber:#f0b26b; --amber-soft:#3a2610; --red:#ffab96; --red-soft:#4a2018;
-    --green:#93dfae; --green-soft:#1c3524; --blue:#a9c6e8; --blue-soft:#1f2c3d;
-    --violet:#d3b8f5; --violet-soft:#322544; --gray-soft:#38302a;
-    --gold:#d98a44; --gold-soft:#f2c184;
-    --copper:#d98a44; --copper-bright:#eda45e; --copper-soft:#f2c184; --charcoal:#171a1d;
+    --bg:#0b1510; --surface:#15241c; --surface2:#1d3125; --ink:#f2f5e9; --muted:#b7c7b1;
+    --line:rgba(190,205,160,.42); --accent:#a9c69a; --accent-ink:#0f1f14; --accent-soft:#243b2b;
+    --amber:#dcbd85; --amber-soft:#32301d; --red:#f2a48f; --red-soft:#3d211a;
+    --green:#9fe3b0; --green-soft:#1c3524; --blue:#a9c6e8; --blue-soft:#1d2b33;
+    --violet:#c9bce8; --violet-soft:#2c2a3d; --gray-soft:#2a3a30;
+    --gold:#a9c69a; --gold-soft:#d8c491;
+    --sage:#a9c69a; --sage-bright:#b9d3a5; --pale-gold:#d8c491; --deep:#101a14;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -18px rgba(0,0,0,.75);
-    --radius:16px;
+    --radius:18px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:#0d0a08}
+  html{-webkit-text-size-adjust:100%;background:#070f0a}
   body{
     margin:0; color:var(--ink); min-height:100dvh;
     background:
-      radial-gradient(1200px 700px at 85% -10%, rgba(180,95,36,.34), transparent 60%),
-      radial-gradient(900px 620px at 0% 110%, rgba(122,66,30,.3), transparent 55%),
-      radial-gradient(680px 460px at 50% 42%, rgba(38,44,50,.32), transparent 72%),
-      linear-gradient(160deg,#1d150f 0%, #120e0b 48%, #0d0a08 100%);
+      radial-gradient(1200px 700px at 85% -10%, rgba(110,150,105,.26), transparent 60%),
+      radial-gradient(900px 620px at 0% 110%, rgba(70,105,75,.28), transparent 55%),
+      radial-gradient(680px 460px at 50% 42%, rgba(90,120,95,.18), transparent 72%),
+      linear-gradient(160deg,#16241b 0%, #0b1510 48%, #070f0a 100%);
     background-attachment:fixed;
     font-family:"Tajawal","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
     line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  /* Fine grain over the charcoal ground, echoing the wood pores. */
+  /* Fine grain over the green ground, echoing the linen weave. */
   body::before{
     content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    opacity:.1; mix-blend-mode:overlay;
+    opacity:.13; mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
   button,input,select,textarea{font:inherit;color:inherit}
@@ -167,7 +167,7 @@
 
   /* Modals */
   .overlay{
-    position:fixed;inset:0;background:rgba(8,18,24,.55);display:none;
+    position:fixed;inset:0;background:rgba(3,8,5,.55);display:none;
     align-items:flex-end;justify-content:center;z-index:50;padding:0;
   }
   .overlay.open{display:flex}
@@ -190,7 +190,7 @@
     background:var(--surface2);outline:none;width:100%;
   }
   .field textarea{min-height:76px;resize:vertical}
-  .field select option{background:#241a12;color:var(--ink)}
+  .field select option{background:#16241b;color:var(--ink)}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
   .sheet-acts{display:flex;gap:10px;margin-top:18px}
   .sheet-acts .btn{flex:1;justify-content:center}
@@ -223,127 +223,135 @@
     .top-actions{width:100%}
     .top-actions .btn{flex:1;justify-content:center}
   }
-  /* ---- Geometric wood finish: copper, warm brown, blue-charcoal ---- */
-  header.top{padding-bottom:18px;border-bottom:1px solid rgba(208,132,66,.34);margin-bottom:4px}
-  h1{font-size:2.05rem;color:#fff3df}
+  /* ---- Crumpled-linen finish: deep green, sage, pale gold ---- */
+  header.top{padding-bottom:18px;border-bottom:1px solid rgba(190,205,160,.34);margin-bottom:4px}
+  h1{font-size:2.05rem;color:#f4f7ec}
   h1::after{
     content:"";display:block;width:84px;height:4px;margin-top:10px;
-    background:linear-gradient(90deg,var(--copper-bright),#b45f24 58%,rgba(180,95,36,0));
-    clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+    background:linear-gradient(90deg,var(--sage-bright),var(--pale-gold) 58%,rgba(216,196,145,0));
+    border-radius:999px;
   }
   .sub{color:var(--muted)}
-  h2.section{color:#fff3df}
+  h2.section{color:#f4f7ec}
   .btn{
-    background:linear-gradient(180deg,rgba(255,214,170,.07),rgba(0,0,0,.22)),var(--surface);
+    background:linear-gradient(180deg,rgba(225,240,205,.06),rgba(0,0,0,.22)),var(--surface);
     color:var(--ink);
-    box-shadow:inset 0 1px 0 rgba(255,226,190,.13),0 10px 22px -14px rgba(0,0,0,.85);
+    box-shadow:inset 0 1px 0 rgba(230,242,210,.13),0 10px 22px -14px rgba(0,0,0,.85);
   }
-  .btn:hover{filter:brightness(1.16);border-color:rgba(237,164,94,.72)}
+  .btn:hover{filter:brightness(1.16);border-color:rgba(185,211,165,.72)}
   .btn.primary{
-    background:linear-gradient(180deg,#eda45e,#c26a2a);
-    border-color:#f0b26b;color:var(--accent-ink);
-    box-shadow:inset 0 1px 0 rgba(255,244,224,.6),0 12px 26px -12px rgba(217,138,68,.5);
+    background:linear-gradient(180deg,#b9d3a5,#82a96f);
+    border-color:#c9ddb3;color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(250,252,240,.55),0 12px 26px -12px rgba(169,198,154,.5);
   }
   .btn.primary:hover{filter:brightness(1.07)}
   .mode-note,.notif-bar,.stat,.card{
-    background:linear-gradient(155deg,rgba(237,164,94,.07),rgba(0,0,0,.24)),var(--surface);
+    background:linear-gradient(155deg,rgba(185,211,165,.07),rgba(0,0,0,.24)),var(--surface);
   }
-  .mode-note b{color:var(--copper-soft)}
-  .notif-text b{color:#fff3df}
+  .mode-note b{color:var(--pale-gold)}
+  .notif-text b{color:#f4f7ec}
   .stat{position:relative;overflow:hidden}
   .stat::before{
     content:"";position:absolute;top:0;inset-inline:16px;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(237,164,94,.8),transparent);
+    background:linear-gradient(90deg,transparent,rgba(185,211,165,.8),transparent);
   }
   .stat::after{
     content:"";position:absolute;top:0;inset-inline-end:0;width:26px;height:26px;
-    background:linear-gradient(225deg,rgba(217,138,68,.4),rgba(217,138,68,0) 70%);
-    clip-path:polygon(0 0,100% 0,100% 100%);
+    background:linear-gradient(225deg,rgba(169,198,154,.4),rgba(169,198,154,0) 70%);
+    border-radius:0 var(--radius) 0 0;
   }
-  .stat .num{color:#fff3df}
+  .stat .num{color:#f4f7ec}
   .stat.warn .num{color:var(--amber)}
   .stat.good .num{color:var(--green)}
   .search input,.field input,.field select,.field textarea{
-    background:rgba(12,9,7,.66);color:var(--ink);
+    background:rgba(5,11,8,.66);color:var(--ink);
   }
-  .search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#c8a887;opacity:1}
+  .search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#8fa78c;opacity:1}
   .search input:focus,.field input:focus,.field select:focus,.field textarea:focus{
-    border-color:var(--copper-bright);box-shadow:0 0 0 3px rgba(217,138,68,.24);
+    border-color:var(--sage-bright);box-shadow:0 0 0 3px rgba(169,198,154,.24);
   }
-  .chip{background:rgba(33,25,19,.86)}
-  .chip:hover{border-color:rgba(237,164,94,.72);color:var(--ink)}
+  .chip{background:rgba(21,36,28,.88)}
+  .chip:hover{border-color:rgba(185,211,165,.72);color:var(--ink)}
   .chip.active{
-    background:linear-gradient(180deg,#eda45e,#c26a2a);
-    border-color:#f0b26b;color:var(--accent-ink);
+    background:linear-gradient(180deg,#b9d3a5,#82a96f);
+    border-color:#c9ddb3;color:var(--accent-ink);
   }
   .chip.active .count{color:var(--accent-ink)}
   .due-item{
-    background:linear-gradient(155deg,rgba(237,164,94,.1),rgba(0,0,0,.22)),var(--amber-soft);
-    border-color:rgba(240,178,107,.52);
+    background:linear-gradient(155deg,rgba(185,211,165,.1),rgba(0,0,0,.22)),var(--amber-soft);
+    border-color:rgba(220,189,133,.5);
   }
-  .card:hover{border-color:rgba(237,164,94,.66)}
-  .card h3{color:#fff3df}
-  .badge{border:1px solid rgba(255,240,214,.18)}
-  .badge.s-negotiating{color:var(--copper-soft)}
-  .badge.s-contracted{background:linear-gradient(180deg,#a7e8bd,#79cf97);color:#0d2b18}
-  .empty{background:rgba(28,21,16,.86);border-color:rgba(208,132,66,.48)}
-  .empty .big{color:#fff3df}
-  .overlay{background:rgba(5,3,2,.78);backdrop-filter:blur(3px)}
+  .card:hover{border-color:rgba(185,211,165,.66)}
+  .card h3{color:#f4f7ec}
+  .badge{border:1px solid rgba(240,246,225,.16)}
+  .badge.s-negotiating{color:var(--pale-gold)}
+  .badge.s-contracted{background:linear-gradient(180deg,#b5ecc4,#7fd69a);color:#0d2b18}
+  .empty{background:rgba(17,29,22,.88);border-color:rgba(190,205,160,.48)}
+  .empty .big{color:#f4f7ec}
+  .overlay{background:rgba(3,8,5,.8);backdrop-filter:blur(3px)}
   .sheet{
-    background:linear-gradient(165deg,#2c1f15,#17120e);
+    background:linear-gradient(165deg,#1e3327,#0f1c14);
     border:1px solid var(--line);
     box-shadow:0 30px 70px -24px rgba(0,0,0,.92);
   }
-  .sheet h2{color:#fff3df}
-  .log-item{background:rgba(12,9,7,.5)}
-  .log-item .log-type{color:var(--copper-soft)}
+  .sheet h2{color:#f4f7ec}
+  .log-item{background:rgba(5,11,8,.5)}
+  .log-item .log-type{color:var(--pale-gold)}
   .toast span{
-    background:linear-gradient(180deg,#eda45e,#c26a2a);
-    color:var(--accent-ink);border:1px solid #f0b26b;
+    background:linear-gradient(180deg,#b9d3a5,#82a96f);
+    color:var(--accent-ink);border:1px solid #c9ddb3;
   }
   @media (max-width:640px){h1{font-size:1.65rem}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-  /* ---- Faceted timber panels (hand-drawn SVG, after the reference) ----
+  /* ---- Crumpled linen ground (CSS folds + weave, after the reference) ----
      Clearest around the title and on the lock card; barely-there and
-     dark behind the customer strips so the text stays easy to read. */
-  html{background:#0d0a08}
+     dark behind the customer strips so the text stays easy to read.
+     One small pale sprig rests in the lower corner, like the photo. */
+  html{background:#070f0a}
   body{overflow-x:clip}
   .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
-  .geo-field{
+  .linen-field{
     position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(1100px 760px at 50% 34%, rgba(135,170,125,.15), transparent 62%),
+      radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.42) 100%),
+      linear-gradient(112deg, transparent 14%, rgba(255,255,255,.045) 27%, rgba(0,0,0,.2) 35%, transparent 47%),
+      linear-gradient(76deg, transparent 52%, rgba(255,255,255,.038) 63%, rgba(0,0,0,.18) 71%, transparent 83%),
+      linear-gradient(158deg, transparent 62%, rgba(255,255,255,.03) 74%, rgba(0,0,0,.16) 82%, transparent 92%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.011) 0 1px, transparent 1px 3px);
   }
-  .geo-field svg{
-    position:absolute;display:block;
-    filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));
+  .corner-sprig{
+    position:fixed;z-index:0;pointer-events:none;
+    width:96px;height:auto;bottom:14px;inset-inline-end:20px;
+    opacity:.5;transform:rotate(-6deg);
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));
   }
-  .geo-field .g1{width:860px;top:-150px;inset-inline-start:-220px;opacity:.3;transform:rotate(-4deg)}
-  .geo-field .g2{width:780px;top:34%;inset-inline-end:-320px;opacity:.22;transform:rotate(9deg)}
-  .geo-field .g3{width:920px;bottom:-190px;inset-inline-start:2%;opacity:.26;transform:rotate(-7deg)}
   header.top{position:relative;isolation:isolate}
-  header.top>*:not(.header-geo){position:relative;z-index:1}
-  .header-geo{
-    position:absolute;z-index:0;pointer-events:none;
-    width:min(680px,104vw);height:auto;
-    top:-96px;inset-inline-start:-72px;opacity:.62;
-    filter:drop-shadow(0 16px 20px rgba(0,0,0,.6));
-    -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 96%);
-    mask-image:linear-gradient(180deg,#000 52%,transparent 96%);
+  header.top::before{
+    content:"";position:absolute;z-index:0;pointer-events:none;inset:-22px -14px 0;
+    background:
+      radial-gradient(640px 300px at 72% 0%, rgba(150,185,135,.17), transparent 65%),
+      linear-gradient(112deg, transparent 20%, rgba(255,255,255,.05) 34%, rgba(0,0,0,.18) 43%, transparent 56%),
+      linear-gradient(78deg, transparent 58%, rgba(255,255,255,.04) 70%, rgba(0,0,0,.15) 78%, transparent 90%);
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
+    mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
   }
-  h1,.sub{text-shadow:0 1px 12px rgba(5,2,0,.8)}
-  /* Strips stay near-opaque and matte so the panels never fight the text. */
+  header.top>*{position:relative;z-index:1}
+  .title-sprig{width:30px;height:auto;vertical-align:-5px;margin-inline-start:4px}
+  h1,.sub{text-shadow:0 1px 12px rgba(2,6,3,.85)}
+  /* Strips stay near-opaque and matte so the folds never fight the text. */
   .mode-note,.notif-bar,.stat,.card,.due-item{
-    box-shadow:inset 0 1px 0 rgba(255,226,190,.07),inset 0 -18px 30px rgba(0,0,0,.22),var(--shadow);
+    box-shadow:inset 0 1px 0 rgba(230,242,210,.07),inset 0 -18px 30px rgba(0,0,0,.22),var(--shadow);
   }
-  .card{background:linear-gradient(155deg,rgba(237,164,94,.06),rgba(0,0,0,.26)),#201812}
+  .card{background:linear-gradient(155deg,rgba(185,211,165,.055),rgba(0,0,0,.26)),#15241c}
   @media (max-width:640px){
-    .geo-field .g1{width:560px;top:-110px;inset-inline-start:-190px;opacity:.24}
-    .geo-field .g2{width:520px;inset-inline-end:-270px;opacity:.17}
-    .geo-field .g3{width:600px;bottom:-140px;opacity:.2}
-    .header-geo{top:-78px;inset-inline-start:-96px;opacity:.52}
+    .corner-sprig{width:72px;bottom:10px;inset-inline-end:12px;opacity:.42}
+    .title-sprig{width:25px}
   }
 
-  /* ---- Lock screen: same faceted timber + copper ---- */
+  /* ---- Lock screen: same deep-green linen + sprig ---- */
   [hidden]{display:none!important}
   .lock-screen{
     position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;
@@ -351,42 +359,48 @@
   }
   .lock-card{
     position:relative;overflow:hidden;width:100%;max-width:430px;
-    background:linear-gradient(165deg,#2c1f15,#17120e);
+    background:linear-gradient(165deg,#1e3327,#0f1c14);
     border:1px solid var(--line);border-radius:20px;
     padding:34px 28px 26px;box-shadow:0 30px 70px -24px rgba(0,0,0,.92);
   }
-  .lock-geo{
-    position:absolute;pointer-events:none;width:520px;height:auto;
-    top:-84px;inset-inline-start:-56px;opacity:.78;
-    filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));
-    -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 94%);
-    mask-image:linear-gradient(180deg,#000 48%,transparent 94%);
+  .lock-card::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(460px 300px at 50% 8%, rgba(150,185,135,.18), transparent 65%),
+      linear-gradient(112deg, transparent 16%, rgba(255,255,255,.05) 30%, rgba(0,0,0,.2) 39%, transparent 52%),
+      linear-gradient(74deg, transparent 56%, rgba(255,255,255,.04) 68%, rgba(0,0,0,.18) 76%, transparent 88%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.013) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.01) 0 1px, transparent 1px 3px);
   }
-  .lock-card>*:not(.lock-geo){position:relative;z-index:1}
+  .lock-sprig{
+    position:absolute;z-index:0;pointer-events:none;width:92px;height:auto;
+    top:-16px;inset-inline-end:-8px;opacity:.5;transform:rotate(10deg);
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));
+  }
+  .lock-card>*:not(.lock-sprig){position:relative;z-index:1}
   .lock-icon{
     width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;
-    background:linear-gradient(155deg,#eda45e,#b45f24);color:var(--accent-ink);
-    clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
-    box-shadow:inset 0 1px 0 rgba(255,244,224,.6),0 12px 26px -12px rgba(217,138,68,.55);
+    background:linear-gradient(155deg,#b9d3a5,#7d9c66);color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(250,252,240,.55),0 12px 26px -12px rgba(169,198,154,.55);
   }
-  .lock-brand{color:var(--copper-soft);font-weight:800;font-size:.95rem;margin:0 0 2px}
-  .lock-title{font-size:1.65rem;font-weight:800;color:#fff3df;margin:0;text-shadow:0 1px 12px rgba(5,2,0,.8)}
+  .lock-brand{color:var(--pale-gold);font-weight:800;font-size:.95rem;margin:0 0 2px}
+  .lock-title{font-size:1.65rem;font-weight:800;color:#f4f7ec;margin:0;text-shadow:0 1px 12px rgba(2,6,3,.85)}
   .lock-title::after{
     content:"";display:block;width:72px;height:4px;margin-top:10px;
-    background:linear-gradient(90deg,var(--copper-bright),#b45f24 58%,rgba(180,95,36,0));
-    clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+    background:linear-gradient(90deg,var(--sage-bright),var(--pale-gold) 58%,rgba(216,196,145,0));
+    border-radius:999px;
   }
   .lock-sub{color:var(--muted);margin:10px 0 20px;font-size:.96rem}
   .lock-form{display:grid;gap:13px}
   .lock-error{
-    background:var(--red-soft);border:1px solid rgba(255,171,150,.5);color:#ffd9d2;
+    background:var(--red-soft);border:1px solid rgba(242,164,143,.5);color:#ffe3da;
     border-radius:12px;padding:10px 14px;font-size:.92rem;font-weight:700;
   }
   .lock-submit{width:100%;justify-content:center;min-height:50px;font-size:1.02rem;margin-top:4px}
   .lock-warn{color:var(--amber);font-size:.88rem;margin:14px 0 0;font-weight:700}
   .lock-note{
     color:var(--muted);font-size:.85rem;line-height:1.6;margin:16px 0 0;
-    border-top:1px solid rgba(208,132,66,.3);padding-top:14px;
+    border-top:1px solid rgba(190,205,160,.3);padding-top:14px;
   }
   @keyframes lock-shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
   .lock-card.shake{animation:lock-shake .28s ease 2}
@@ -395,53 +409,31 @@
 </style>
 </head>
 <body>
-<!-- Hand-drawn faceted timber panels: interlocking copper, warm-brown
-     and blue-charcoal polygons with wood-grain lines, reused at
-     different scales in the header, lock card and page ground. -->
+<!-- One small pale leaf sprig, hand-drawn after the reference photo,
+     reused in the title, on the lock card and in the page corner.
+     The crumpled-linen ground itself is pure CSS folds and weave. -->
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
-    <g id="woodpanels" stroke="#090604" stroke-width="3" stroke-linejoin="bevel">
-      <polygon points="0,0 170,0 130,72 0,105" fill="#4a2a16"/>
-      <polygon points="170,0 330,0 300,58 130,72" fill="#1b1f23"/>
-      <polygon points="330,0 500,0 455,66 300,58" fill="#7a421e"/>
-      <polygon points="500,0 620,0 620,84 455,66" fill="#2c1c11"/>
-      <polygon points="0,105 130,72 190,140 60,220 0,220" fill="#24292e"/>
-      <polygon points="130,72 300,58 340,128 190,140" fill="#9a5524"/>
-      <polygon points="300,58 455,66 430,150 340,128" fill="#3d2716"/>
-      <polygon points="455,66 620,84 620,220 520,190 430,150" fill="#5f3619"/>
-      <polygon points="60,220 190,140 340,128 300,220" fill="#1d2124"/>
-      <polygon points="340,128 430,150 520,190 470,220 300,220" fill="#7c471f"/>
-      <polygon points="520,190 620,220 470,220" fill="#14171a"/>
-      <polygon points="130,72 300,58 262,96 168,104" fill="rgba(255,178,102,.14)" stroke="none"/>
-      <polygon points="455,66 620,84 560,132 478,112" fill="rgba(255,178,102,.1)" stroke="none"/>
-      <polygon points="0,105 130,72 104,128 0,158" fill="rgba(190,214,235,.07)" stroke="none"/>
-      <g fill="none" stroke-linecap="round">
-        <path d="M14 26 L150 14 M10 48 L140 36 M8 70 L128 56" stroke="rgba(255,205,150,.2)" stroke-width="1.6"/>
-        <path d="M188 20 L314 12 M182 40 L306 32" stroke="rgba(190,214,235,.16)" stroke-width="1.6"/>
-        <path d="M346 18 L484 12 M340 38 L470 32 M332 52 L452 50" stroke="rgba(20,8,2,.34)" stroke-width="1.7"/>
-        <path d="M516 22 L612 34 M500 44 L612 58" stroke="rgba(255,205,150,.18)" stroke-width="1.6"/>
-        <path d="M24 140 L150 104 M40 172 L168 128" stroke="rgba(190,214,235,.14)" stroke-width="1.6"/>
-        <path d="M152 92 L322 78 M164 110 L332 98 M182 126 L336 114" stroke="rgba(24,10,2,.36)" stroke-width="1.7"/>
-        <path d="M322 84 L442 90 M336 106 L436 116" stroke="rgba(255,205,150,.18)" stroke-width="1.6"/>
-        <path d="M470 96 L606 116 M458 122 L592 148 M520 172 L606 190" stroke="rgba(20,8,2,.32)" stroke-width="1.7"/>
-        <path d="M112 196 L306 152 M150 214 L322 176" stroke="rgba(190,214,235,.13)" stroke-width="1.6"/>
-        <path d="M352 152 L500 192 M338 178 L468 208" stroke="rgba(24,10,2,.34)" stroke-width="1.7"/>
-      </g>
-      <g fill="none" stroke="rgba(255,202,140,.38)" stroke-width="1.5">
-        <path d="M130 72 L300 58 L455 66"/>
-        <path d="M190 140 L340 128 L430 150"/>
+    <g id="sprig">
+      <path d="M60 116 C58 88 62 54 77 24" fill="none" stroke="#cbbd8f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M59 94 C38 94 22 82 15 61 C36 61 52 73 59 94 Z" fill="#8fb47c"/>
+      <path d="M61 86 C81 84 95 72 100 51 C80 53 66 65 61 86 Z" fill="#a9c69a"/>
+      <path d="M62 67 C43 65 29 53 25 34 C43 36 57 49 62 67 Z" fill="#b9d3a5"/>
+      <path d="M71 44 C87 38 97 26 99 9 C85 15 75 28 71 44 Z" fill="#d8c491"/>
+      <path d="M77 25 C68 16 66 7 70 1 C80 7 84 17 77 25 Z" fill="#cfe0b8"/>
+      <g fill="none" stroke="rgba(15,31,20,.35)" stroke-width="1.4" stroke-linecap="round">
+        <path d="M57 90 C44 84 30 74 20 65"/>
+        <path d="M64 82 C76 76 88 66 96 55"/>
+        <path d="M60 63 C48 56 37 46 29 38"/>
       </g>
     </g>
   </defs>
 </svg>
-<div class="geo-field" aria-hidden="true">
-  <svg class="g1" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
-  <svg class="g2" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
-  <svg class="g3" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
-</div>
+<div class="linen-field" aria-hidden="true"></div>
+<svg class="corner-sprig" viewBox="0 0 120 124" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card" id="lockCard">
-    <svg class="lock-geo" viewBox="0 0 620 220" aria-hidden="true" focusable="false"><use href="#woodpanels"/></svg>
+    <svg class="lock-sprig" viewBox="0 0 120 124" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
     <div class="lock-icon" aria-hidden="true">
       <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
     </div>
@@ -461,9 +453,8 @@
 </div>
 <div class="wrap" id="appWrap" hidden>
   <header class="top">
-    <svg class="header-geo" viewBox="0 0 620 220" aria-hidden="true" focusable="false"><use href="#woodpanels"/></svg>
     <div>
-      <h1>CRM بسيط</h1>
+      <h1>CRM بسيط <svg class="title-sprig" viewBox="0 0 120 124" aria-hidden="true" focusable="false"><use href="#sprig"/></svg></h1>
       <p class="sub">تابع عملاءك ومراحل البيع والمتابعات من مكان واحد.</p>
     </div>
     <div class="top-actions">
