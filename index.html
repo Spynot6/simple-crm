@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CRM بسيط</title>
+<style>
+  :root{
+    --bg:#eef2f4; --surface:#ffffff; --surface2:#f6f9fa; --ink:#14232b; --muted:#5d7180;
+    --line:#dce5ea; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0f2f0;
+    --amber:#b45309; --amber-soft:#fdf0dd; --red:#b3261e; --red-soft:#fbe9e7;
+    --green:#1e7d46; --green-soft:#e2f3e8; --blue:#1d5fa8; --blue-soft:#e3edf8;
+    --violet:#6d4fa1; --violet-soft:#eee8f7; --gray-soft:#e9eef1;
+    --shadow:0 1px 2px rgba(20,35,43,.06),0 8px 24px -12px rgba(20,35,43,.18);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1419; --surface:#16212a; --surface2:#1b2934; --ink:#e8f0f4; --muted:#93a7b4;
+      --line:#273945; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123b36;
+      --amber:#f5b45a; --amber-soft:#3a2a12; --red:#ff9d94; --red-soft:#3d1a17;
+      --green:#7bd8a4; --green-soft:#14301f; --blue:#8fc0f2; --blue-soft:#16293f;
+      --violet:#c4aef0; --violet-soft:#2a2140; --gray-soft:#22313c;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+
+  /* Header */
+  header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+  h1{font-size:1.7rem;margin:0;font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+  .top-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
+    border-radius:12px;border:1px solid var(--line);background:var(--surface);
+    font-weight:700;font-size:.95rem;text-decoration:none;transition:filter .15s,background .15s;
+  }
+  .btn:hover{filter:brightness(.97)}
+  @media (prefers-color-scheme: dark){.btn:hover{filter:brightness(1.15)}}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.small{min-height:40px;padding:7px 13px;font-size:.88rem;border-radius:10px}
+  .btn.danger{color:var(--red)}
+  .btn svg{flex:none}
+
+  .mode-note{
+    display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:14px 0 18px;font-size:.93rem;
+  }
+  @media (min-width:641px){.mode-note b{white-space:nowrap}}
+  @media (max-width:640px){.mode-note{flex-direction:column;gap:4px}}
+
+  /* Desktop notifications */
+  .notif-bar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:18px;
+    box-shadow:var(--shadow);
+  }
+  .notif-icon{
+    flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    background:var(--amber-soft);color:var(--amber);
+  }
+  .notif-bar.on .notif-icon{background:var(--green-soft);color:var(--green)}
+  .notif-bar.blocked .notif-icon{background:var(--red-soft);color:var(--red)}
+  .notif-text{flex:1 1 240px;display:grid;gap:1px}
+  .notif-text b{font-size:.98rem}
+  .notif-text span{color:var(--muted);font-size:.9rem}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:1.65rem;font-weight:800;line-height:1.15}
+  .stat .lbl{color:var(--muted);font-size:.88rem}
+  .stat.warn .num{color:var(--amber)}
+  .stat.good .num{color:var(--green)}
+
+  /* Toolbar */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .search{flex:1 1 220px;position:relative}
+  .search input{
+    width:100%;min-height:44px;padding:10px 14px;border-radius:12px;
+    border:1px solid var(--line);background:var(--surface);outline:none;
+  }
+  .search input:focus{border-color:var(--accent)}
+  .toolbar .spacer{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{
+    min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-weight:600;font-size:.9rem;color:var(--muted);
+  }
+  .chip .count{font-weight:800;color:var(--ink)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip.active .count{color:var(--accent-ink)}
+
+  h2.section{font-size:1.12rem;margin:22px 0 10px;font-weight:800}
+  h2.section .hint{color:var(--muted);font-weight:500;font-size:.88rem}
+
+  /* Due list */
+  .due-list{display:grid;gap:10px}
+  .due-item{
+    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+    background:var(--amber-soft);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;
+  }
+  .due-item .who{font-weight:800}
+  .due-item .when{color:var(--amber);font-weight:700;font-size:.9rem}
+  .due-item .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Customer rows: one full-width strip per customer */
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .card-head{display:flex;align-items:center;gap:12px;flex:1 1 210px;min-width:0}
+  .card h3{margin:0;font-size:1.08rem;font-weight:800;word-break:break-word}
+  .badge{flex:none;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--gray-soft);color:var(--muted)}
+  .badge.s-new{background:var(--blue-soft);color:var(--blue)}
+  .badge.s-contacted{background:var(--violet-soft);color:var(--violet)}
+  .badge.s-interested{background:var(--amber-soft);color:var(--amber)}
+  .badge.s-negotiating{background:var(--accent-soft);color:var(--accent)}
+  .badge.s-contracted{background:var(--green);color:var(--bg)}
+  .badge.s-closed{background:var(--green-soft);color:var(--green)}
+  .badge.s-lost{background:var(--red-soft);color:var(--red)}
+  .meta{color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:3px 20px;flex:2 1 330px;min-width:0}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta .overdue{color:var(--red);font-weight:800}
+  .meta .today{color:var(--amber);font-weight:800}
+  .notes{font-size:.92rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 220px;min-width:0}
+  .card-acts{display:flex;flex-wrap:wrap;gap:8px;flex:none;margin-inline-start:auto}
+  .card-acts .btn{justify-content:center}
+  @media (max-width:640px){
+    .card{padding:14px 16px;gap:8px 14px}
+    .card-head{flex-basis:100%}
+    .meta{flex-basis:100%}
+    .notes{flex-basis:100%}
+    .card-acts{flex-basis:100%;margin-inline-start:0;flex-wrap:nowrap}
+    .card-acts .btn{flex:1 1 0;min-width:0;padding:7px 3px;font-size:.84rem}
+  }
+
+  .empty{
+    text-align:center;background:var(--surface);border:1.5px dashed var(--line);
+    border-radius:var(--radius);padding:44px 20px;color:var(--muted);
+  }
+  .empty .big{font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .empty .btn{margin-top:14px}
+
+  .howto{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .howto h2{margin:0 0 10px;font-size:1.05rem}
+  .howto ol{margin:0;padding-inline-start:22px;color:var(--muted);display:grid;gap:6px;font-size:.95rem}
+  .howto b{color:var(--ink)}
+
+  /* Modals */
+  .overlay{
+    position:fixed;inset:0;background:rgba(8,18,24,.55);display:none;
+    align-items:flex-end;justify-content:center;z-index:50;padding:0;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--surface);width:100%;max-width:560px;max-height:92dvh;overflow:auto;
+    border-radius:18px 18px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:640px){
+    .overlay{align-items:center;padding:20px}
+    .sheet{border-radius:18px;padding-bottom:20px}
+  }
+  .sheet h2{margin:0 0 4px;font-size:1.2rem}
+  .sheet .sheet-sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:grid;gap:5px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.88rem;font-weight:700;color:var(--muted)}
+  .field input,.field select,.field textarea{
+    min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface2);outline:none;width:100%;
+  }
+  .field textarea{min-height:76px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+  .sheet-acts{display:flex;gap:10px;margin-top:18px}
+  .sheet-acts .btn{flex:1;justify-content:center}
+
+  .sheet .card-head{justify-content:space-between}
+  .detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:12px 0;font-size:.95rem}
+  .detail-meta .k{color:var(--muted);font-size:.85rem}
+  .detail-meta .v{font-weight:700;word-break:break-word}
+  .log-list{display:grid;gap:10px;margin:12px 0}
+  .log-item{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .log-item .log-head{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted);margin-bottom:2px}
+  .log-item .log-type{font-weight:800;color:var(--accent)}
+  .log-empty{color:var(--muted);font-size:.92rem}
+
+  .toast{
+    position:fixed;inset-inline:0;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;justify-content:center;pointer-events:none;z-index:80;padding:0 16px;
+  }
+  .toast span{
+    background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;
+    font-weight:700;font-size:.93rem;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;
+    box-shadow:var(--shadow);text-align:center;
+  }
+  .toast.show span{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .form-grid{grid-template-columns:1fr}
+    h1{font-size:1.45rem}
+    .top-actions{width:100%}
+    .top-actions .btn{flex:1;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>CRM بسيط</h1>
+      <p class="sub">تابع عملاءك ومراحل البيع والمتابعات من مكان واحد.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="downloadBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
+        تنزيل ملف HTML
+      </button>
+      <button class="btn primary" id="addBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        إضافة عميل
+      </button>
+    </div>
+  </header>
+
+  <div class="mode-note" id="modeNote"></div>
+
+  <div class="notif-bar" id="notifBar">
+    <div class="notif-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+    </div>
+    <div class="notif-text">
+      <b>إشعارات سطح المكتب</b>
+      <span id="notifStatus" aria-live="polite"></span>
+    </div>
+    <button class="btn small primary" id="notifBtn" type="button">تفعيل الإشعارات</button>
+    <button class="btn small" id="notifTestBtn" type="button" hidden>تجربة إشعار</button>
+  </div>
+
+  <section class="stats" aria-label="إحصائيات">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">إجمالي العملاء</div></div>
+    <div class="stat warn"><div class="num" id="statDue">0</div><div class="lbl">متابعات مستحقة</div></div>
+    <div class="stat"><div class="num" id="statHot">0</div><div class="lbl">مهتم / تفاوض</div></div>
+    <div class="stat good"><div class="num" id="statClosed">0</div><div class="lbl">تم التعاقد / الإغلاق</div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="ابحث بالاسم أو رقم الموبايل أو الاهتمام…" aria-label="بحث" />
+    </div>
+    <button class="btn small" id="csvBtn" type="button">تصدير CSV</button>
+    <button class="btn small" id="backupBtn" type="button">نسخة احتياطية</button>
+    <button class="btn small" id="restoreBtn" type="button">استيراد نسخة</button>
+    <input id="restoreFile" type="file" accept=".json,application/json" hidden />
+  </div>
+
+  <div class="chips" id="chips" role="tablist" aria-label="فلترة حسب المرحلة"></div>
+
+  <section id="dueSection" hidden>
+    <h2 class="section">متابعات مستحقة <span class="hint">— النهاردة أو متأخرة</span></h2>
+    <div class="due-list" id="dueList"></div>
+  </section>
+
+  <h2 class="section">العملاء <span class="hint" id="listHint"></span></h2>
+  <div class="grid" id="list"></div>
+  <div class="empty" id="emptyState" hidden>
+    <div class="big" id="emptyTitle">لسه مفيش عملاء</div>
+    <div id="emptyText">ضيف أول عميل وابدأ تابع مراحله ومتابعاته من هنا.</div>
+    <button class="btn primary" id="emptyAddBtn" type="button">إضافة أول عميل</button>
+  </div>
+
+  <section class="howto" id="howto">
+    <h2>ازاي تستخدم الملف المنزّل؟</h2>
+    <ol>
+      <li>دوس <b>«تنزيل ملف HTML»</b> فوق، هينزل ملف اسمه <b>CRM.html</b>.</li>
+      <li>افتحه بأي متصفح على الكمبيوتر أو الموبايل — بيشتغل من غير إنترنت.</li>
+      <li>البيانات اللي تضيفها بتتحفظ تلقائياً <b>في نفس المتصفح على نفس الجهاز</b>، فافتح الملف دايماً من نفس المتصفح.</li>
+      <li>كل فترة دوس <b>«نسخة احتياطية»</b> واحفظ الملف في مكان آمن، وتقدر ترجّعه بـ«استيراد نسخة» لو غيّرت الجهاز.</li>
+      <li>زر <b>«اتصال»</b> على الموبايل بيفتح الاتصال على طول. على الكمبيوتر، الاتصال محتاج تطبيق مكالمات مربوط بموبايلك (زي Phone Link) — ولو مفيش، الزر بينسخ رقم العميل عشان تلزقه وتتصل من موبايلك.</li>
+      <li>لتنبيهات سطح المكتب: افتح الملف المنزّل ودوس <b>«تفعيل الإشعارات»</b> ووافق على إذن المتصفح، وخلي تبويب الملف مفتوح (حتى لو في الخلفية) عشان إشعار المتابعة يظهر في ميعاده. لو قفلت المتصفح خالص، الإشعار هيظهر أول ما تفتح الملف تاني.</li>
+    </ol>
+  </section>
+</div>
+
+<!-- Add / edit customer -->
+<div class="overlay" id="formOverlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet">
+    <h2 id="formTitle">إضافة عميل</h2>
+    <p class="sheet-sub">الاسم بس هو الإلزامي، والباقي كمّله وقت ما تحب.</p>
+    <form id="customerForm">
+      <input type="hidden" id="fId" />
+      <div class="form-grid">
+        <div class="field full"><label for="fName">اسم العميل *</label><input id="fName" required autocomplete="name" placeholder="مثال: أحمد محمود" /></div>
+        <div class="field"><label for="fPhone">رقم الموبايل</label><input id="fPhone" type="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" /></div>
+        <div class="field"><label for="fEmail">الإيميل</label><input id="fEmail" type="email" dir="ltr" style="text-align:right" placeholder="name@mail.com" /></div>
+        <div class="field"><label for="fStage">مرحلة البيع</label><select id="fStage"></select></div>
+        <div class="field"><label for="fFollowup">ميعاد المتابعة الجاية</label><input id="fFollowup" type="date" /></div>
+        <div class="field"><label for="fInterest">مهتم بـ</label><input id="fInterest" placeholder="مثال: محل تجاري أرضي" /></div>
+        <div class="field"><label for="fBudget">الميزانية التقريبية</label><input id="fBudget" placeholder="مثال: 3 مليون" /></div>
+        <div class="field full"><label for="fSource">جه منين؟</label><input id="fSource" placeholder="مثال: فيسبوك / ترشيح / معرض" /></div>
+        <div class="field full"><label for="fNotes">ملحوظات</label><textarea id="fNotes" placeholder="أي تفاصيل مهمة عن العميل…"></textarea></div>
+      </div>
+      <div class="sheet-acts">
+        <button class="btn" type="button" data-close>إلغاء</button>
+        <button class="btn primary" type="submit">حفظ العميل</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Customer detail -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="sheet">
+    <div class="card-head">
+      <h2 id="detailName"></h2>
+      <span class="badge" id="detailBadge"></span>
+    </div>
+    <div class="detail-meta" id="detailMeta"></div>
+    <div class="form-grid">
+      <div class="field"><label for="dStage">تغيير المرحلة</label><select id="dStage"></select></div>
+      <div class="field"><label for="dFollowup">المتابعة الجاية</label><input id="dFollowup" type="date" /></div>
+    </div>
+    <div class="sheet-acts" style="margin-top:12px">
+      <a class="btn" id="dCall" href="#">اتصال</a>
+      <a class="btn" id="dWhats" href="#" target="_blank" rel="noopener">واتساب</a>
+      <button class="btn" id="dEdit" type="button">تعديل البيانات</button>
+    </div>
+
+    <h2 class="section" style="margin-top:26px">سجل التواصل</h2>
+    <div class="log-list" id="logList"></div>
+    <form id="logForm">
+      <div class="form-grid">
+        <div class="field"><label for="logType">نوع التواصل</label>
+          <select id="logType">
+            <option>مكالمة</option><option>واتساب</option><option>مقابلة</option><option>ملحوظة</option>
+          </select>
+        </div>
+        <div class="field"><label for="logDate">التاريخ</label><input id="logDate" type="date" /></div>
+        <div class="field full"><label for="logText">حصل إيه؟</label><textarea id="logText" required placeholder="مثال: كلمته، مهتم بالمحل الأرضي وهيرد عليّا بكرة…"></textarea></div>
+      </div>
+      <div class="sheet-acts">
+        <button class="btn" type="button" data-close>إغلاق</button>
+        <button class="btn primary" type="submit">إضافة للسجل</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirm -->
+<div class="overlay" id="deleteOverlay" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+  <div class="sheet" style="max-width:420px">
+    <h2 id="deleteTitle">حذف العميل؟</h2>
+    <p class="sheet-sub" id="deleteText"></p>
+    <div class="sheet-acts">
+      <button class="btn" type="button" data-close>إلغاء</button>
+      <button class="btn primary" id="confirmDelete" type="button" style="background:var(--red);border-color:var(--red);color:#fff">أيوه، احذف</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAGES = [
+    {id:"new",        label:"جديد"},
+    {id:"contacted",  label:"تم التواصل"},
+    {id:"interested", label:"مهتم"},
+    {id:"negotiating",label:"تفاوض"},
+    {id:"contracted", label:"تم التعاقد"},
+    {id:"closed",     label:"تم الإغلاق"},
+    {id:"lost",       label:"مفقود"}
+  ];
+  function stageLabel(id){
+    for (var i=0;i<STAGES.length;i++) if (STAGES[i].id===id) return STAGES[i].label;
+    return id;
+  }
+
+  /* Storage: the downloaded file (opened from disk) saves in the browser.
+     Anywhere else (this preview) data lives only for the session. */
+  var IS_FILE = location.protocol === "file:";
+  var KEY = "simple-crm-customers-v1";
+  var memory = [];
+  function load(){
+    if (!IS_FILE) return memory;
+    try {
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : [];
+      return Array.isArray(data) ? data : [];
+    } catch(e){ return memory; }
+  }
+  function save(){
+    if (!IS_FILE) { memory = customers; return; }
+    try { localStorage.setItem(KEY, JSON.stringify(customers)); }
+    catch(e){ toast("المتصفح مقدرش يحفظ البيانات — خد نسخة احتياطية دلوقتي."); }
+  }
+
+  var customers = load();
+  var filterStage = "all";
+  var search = "";
+  var detailId = null;
+  var deleteId = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function todayISO(){
+    var d = new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function fmtDate(iso){
+    if (!iso) return "";
+    var p = iso.split("-");
+    if (p.length !== 3) return iso;
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  /* Egyptian keyboards often type Arabic-Indic digits (٠١٢…); tel: and
+     wa.me only understand Latin digits, so convert before building links. */
+  function latinDigits(s){
+    return String(s == null ? "" : s)
+      .replace(/[٠-٩]/g, function(ch){ return String(ch.charCodeAt(0) - 0x660); })
+      .replace(/[۰-۹]/g, function(ch){ return String(ch.charCodeAt(0) - 0x6F0); });
+  }
+  function phoneDigits(phone){ return latinDigits(phone).replace(/\D/g,""); }
+  function telNumber(phone){
+    var raw = latinDigits(phone).trim();
+    var d = raw.replace(/\D/g,"");
+    if (d.indexOf("00") === 0) return "+" + d.slice(2);
+    if (raw.charAt(0) === "+") return "+" + d;
+    return d;
+  }
+  function whatsNumber(phone){
+    var d = phoneDigits(phone);
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    else if (d.indexOf("0") === 0) d = "20" + d.slice(1);
+    return d;
+  }
+  /* On a desktop with no calling app, tel: silently does nothing, so the
+     call button also copies the number and says so — it never looks dead. */
+  function copyText(text, done){
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        done(ok);
+      } catch(e){ done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else fallback();
+  }
+  function handleCallClick(number){
+    copyText(number, function(ok){
+      toast(ok
+        ? "اتنسخ الرقم: " + number + " — على الكمبيوتر الاتصال محتاج تطبيق مكالمات مربوط بالموبايل، وعلى الموبايل هيفتح الاتصال على طول."
+        : "رقم العميل: " + number);
+    });
+  }
+  function byId(id){
+    for (var i=0;i<customers.length;i++) if (customers[i].id === id) return customers[i];
+    return null;
+  }
+  function isDue(c){
+    return c.followup && c.followup <= todayISO() && c.stage !== "contracted" && c.stage !== "closed" && c.stage !== "lost";
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.querySelector("span").textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- Desktop notifications ----------
+     Fires a system notification for each due follow-up, once per
+     customer per day, while the page is open (even in a background
+     tab). Re-checks every minute, so a tab left open overnight
+     notifies when the day rolls over. */
+  var NOTIF_KEY = "simple-crm-notified-v1";
+  var notified = (function(){
+    if (!IS_FILE) return {};
+    try {
+      var data = JSON.parse(localStorage.getItem(NOTIF_KEY) || "{}");
+      return (data && typeof data === "object") ? data : {};
+    } catch(e){ return {}; }
+  })();
+  function saveNotified(){
+    var t = todayISO();
+    Object.keys(notified).forEach(function(id){
+      if (String(notified[id]).slice(-10) !== t) delete notified[id];
+    });
+    if (!IS_FILE) return;
+    try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notified)); } catch(e){}
+  }
+  function notifSupported(){ return "Notification" in window; }
+
+  function renderNotifBar(){
+    var bar = $("notifBar"), status = $("notifStatus");
+    var btn = $("notifBtn"), testBtn = $("notifTestBtn");
+    bar.classList.remove("on","blocked");
+    if (!notifSupported()) {
+      status.textContent = "المتصفح ده مش بيدعم إشعارات سطح المكتب — جرّب تفتح الملف في Chrome أو Edge على الكمبيوتر.";
+      btn.hidden = true; testBtn.hidden = true;
+    } else if (Notification.permission === "granted") {
+      bar.classList.add("on");
+      status.textContent = "مفعّلة ✓ هيظهرلك إشعار على سطح المكتب لما ييجي ميعاد متابعة أي عميل، طول ما الصفحة مفتوحة حتى لو في تبويب تاني. دوس على الإشعار عشان يفتح بيانات العميل.";
+      btn.hidden = true; testBtn.hidden = false;
+    } else if (Notification.permission === "denied") {
+      bar.classList.add("blocked");
+      status.textContent = "الإشعارات محظورة من إعدادات المتصفح. فعّلها من إعدادات المتصفح ← الخصوصية والأمان ← إشعارات المواقع، وبعدين حدّث الصفحة.";
+      btn.hidden = true; testBtn.hidden = true;
+    } else {
+      status.textContent = "فعّلها عشان يظهرلك إشعار على سطح المكتب لما ييجي ميعاد متابعة عميل — وخلي الصفحة مفتوحة في المتصفح، حتى لو في الخلفية.";
+      btn.hidden = false; testBtn.hidden = true;
+    }
+  }
+
+  function sendNotification(title, body, tag, customerId){
+    try {
+      var n = new Notification(title, {body: body, tag: tag, dir: "rtl", lang: "ar"});
+      n.onclick = function(){
+        window.focus();
+        if (customerId) openDetail(customerId);
+        n.close();
+      };
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* Returns how many fresh due follow-ups were notified about. */
+  function checkDueNotifications(){
+    if (!notifSupported() || Notification.permission !== "granted") return 0;
+    var t = todayISO();
+    var fresh = customers.filter(function(c){
+      return isDue(c) && notified[c.id] !== c.followup + "|" + t;
+    });
+    if (!fresh.length) return 0;
+    fresh.forEach(function(c){ notified[c.id] = c.followup + "|" + t; });
+    saveNotified();
+    if (fresh.length === 1) {
+      var c = fresh[0];
+      var parts = [c.followup < t ? "متابعة متأخرة من " + fmtDate(c.followup) : "المتابعة النهاردة"];
+      if (c.interest) parts.push("مهتم بـ: " + c.interest);
+      if (c.phone) parts.push(c.phone);
+      sendNotification("متابعة مستحقة: " + c.name, parts.join(" • "), "crm-due-" + c.id, c.id);
+    } else {
+      var names = fresh.slice(0,5).map(function(c){ return c.name; }).join("، ");
+      if (fresh.length > 5) names += " و" + (fresh.length - 5) + " كمان";
+      sendNotification("عندك " + fresh.length + " متابعات مستحقة", names, "crm-due-" + t, null);
+    }
+    return fresh.length;
+  }
+
+  function updateDocTitle(){
+    var due = customers.filter(isDue).length;
+    document.title = due ? "(" + due + ") CRM بسيط — متابعات مستحقة" : "CRM بسيط";
+  }
+
+  $("notifBtn").addEventListener("click", function(){
+    if (!notifSupported()) return;
+    var done = function(perm){
+      renderNotifBar();
+      if (perm === "granted") {
+        if (!checkDueNotifications())
+          sendNotification("اتفعّلت إشعارات CRM بسيط ✓",
+            "هنبّهك هنا على سطح المكتب لما ييجي ميعاد متابعة أي عميل.",
+            "crm-welcome", null);
+        toast("اتفعّلت إشعارات سطح المكتب ✓");
+      } else if (perm === "denied") {
+        toast("الإشعارات اتحظرت — فعّلها من إعدادات المتصفح.");
+      }
+    };
+    try {
+      var p = Notification.requestPermission(done);
+      if (p && p.catch) p.catch(function(){
+        toast("الإشعارات بتشتغل من الملف المنزّل على الكمبيوتر — نزّل الملف وفعّلها من هناك.");
+      });
+    } catch(e){
+      toast("الإشعارات بتشتغل من الملف المنزّل على الكمبيوتر — نزّل الملف وفعّلها من هناك.");
+    }
+  });
+
+  $("notifTestBtn").addEventListener("click", function(){
+    if (sendNotification("إشعار تجريبي من CRM بسيط",
+        "كده الإشعارات شغالة ✓ هتظهرلك هنا لما ييجي ميعاد متابعة أي عميل.",
+        "crm-test", null))
+      toast("بعتنا إشعار تجريبي — شوفه على سطح المكتب.");
+  });
+
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      navigator.permissions.query({name: "notifications"}).then(function(st){
+        st.onchange = function(){ renderNotifBar(); checkDueNotifications(); };
+      }).catch(function(){});
+    } catch(e){}
+  }
+  setInterval(function(){ checkDueNotifications(); updateDocTitle(); }, 60 * 1000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) { checkDueNotifications(); updateDocTitle(); }
+  });
+  renderNotifBar();
+
+  /* ---------- Mode note ---------- */
+  if (IS_FILE) {
+    $("downloadBtn").hidden = true;
+    $("howto").hidden = true;
+    $("modeNote").innerHTML = "<b>شغال من ملفك ✓</b><span>بياناتك بتتحفظ تلقائياً في المتصفح ده على الجهاز ده. خد «نسخة احتياطية» كل فترة عشان تبقى في الأمان لو غيّرت الجهاز أو مسحت بيانات المتصفح.</span>";
+  } else {
+    $("modeNote").innerHTML = "<b>دي نسخة للتجربة والتنزيل</b><span>جرّب تضيف عملاء هنا، وبعدين دوس «تنزيل ملف HTML» وافتح الملف من جهازك — هناك بياناتك هتتحفظ في متصفحك وتفضل موجودة كل مرة تفتحه.</span>";
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderStats(){
+    var due = 0, hot = 0, closed = 0;
+    customers.forEach(function(c){
+      if (isDue(c)) due++;
+      if (c.stage === "interested" || c.stage === "negotiating") hot++;
+      if (c.stage === "contracted" || c.stage === "closed") closed++;
+    });
+    $("statTotal").textContent = customers.length;
+    $("statDue").textContent = due;
+    $("statHot").textContent = hot;
+    $("statClosed").textContent = closed;
+  }
+
+  function renderChips(){
+    var counts = {all: customers.length};
+    STAGES.forEach(function(s){ counts[s.id] = 0; });
+    customers.forEach(function(c){ if (counts[c.stage] != null) counts[c.stage]++; });
+    var html = '<button type="button" class="chip' + (filterStage==="all" ? " active" : "") + '" data-stage="all">الكل <span class="count">' + counts.all + "</span></button>";
+    STAGES.forEach(function(s){
+      html += '<button type="button" class="chip' + (filterStage===s.id ? " active" : "") + '" data-stage="' + s.id + '">' + s.label + ' <span class="count">' + counts[s.id] + "</span></button>";
+    });
+    $("chips").innerHTML = html;
+  }
+
+  function followupHTML(c){
+    if (!c.followup) return "";
+    var t = todayISO();
+    if (c.stage === "contracted" || c.stage === "closed" || c.stage === "lost")
+      return '<span>المتابعة: <b>' + esc(fmtDate(c.followup)) + "</b></span>";
+    if (c.followup < t)
+      return '<span class="overdue">متابعة متأخرة: ' + esc(fmtDate(c.followup)) + "</span>";
+    if (c.followup === t)
+      return '<span class="today">المتابعة النهاردة</span>';
+    return '<span>المتابعة الجاية: <b>' + esc(fmtDate(c.followup)) + "</b></span>";
+  }
+
+  function actionButtons(c){
+    var phone = (c.phone || "").trim();
+    var html = "";
+    if (phoneDigits(phone)) {
+      html += '<a class="btn small" data-call="' + esc(telNumber(phone)) + '" href="tel:' + esc(telNumber(phone)) + '">اتصال</a>';
+      html += '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/' + whatsNumber(phone) + '">واتساب</a>';
+    }
+    html += '<button class="btn small" type="button" data-action="detail" data-id="' + esc(c.id) + '">التفاصيل</button>';
+    html += '<button class="btn small" type="button" data-action="edit" data-id="' + esc(c.id) + '">تعديل</button>';
+    html += '<button class="btn small danger" type="button" data-action="delete" data-id="' + esc(c.id) + '">حذف</button>';
+    return html;
+  }
+
+  function renderDue(){
+    var due = customers.filter(isDue).sort(function(a,b){ return a.followup < b.followup ? -1 : 1; });
+    $("dueSection").hidden = due.length === 0;
+    $("dueList").innerHTML = due.map(function(c){
+      var when = c.followup < todayISO() ? "متأخرة من " + esc(fmtDate(c.followup)) : "النهاردة";
+      return '<div class="due-item"><div><span class="who">' + esc(c.name) + '</span> ' +
+        '<span class="when">' + when + "</span>" +
+        (c.interest ? '<div style="color:var(--muted);font-size:.9rem">مهتم بـ: ' + esc(c.interest) + "</div>" : "") +
+        '</div><div class="acts">' + actionButtons(c) + "</div></div>";
+    }).join("");
+  }
+
+  function visibleCustomers(){
+    var q = search.trim().toLowerCase();
+    return customers.filter(function(c){
+      if (filterStage !== "all" && c.stage !== filterStage) return false;
+      if (!q) return true;
+      var hay = [c.name, c.phone, c.email, c.interest, c.source, c.notes].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).sort(function(a,b){
+      var ad = isDue(a) ? 0 : 1, bd = isDue(b) ? 0 : 1;
+      if (ad !== bd) return ad - bd;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }
+
+  function renderList(){
+    var list = visibleCustomers();
+    $("listHint").textContent = customers.length ? "— " + list.length + " من " + customers.length : "";
+    $("list").innerHTML = list.map(function(c){
+      var meta = "";
+      if (c.phone) meta += '<span dir="ltr" style="text-align:right"><b>' + esc(c.phone) + "</b></span>";
+      if (c.interest) meta += "<span>مهتم بـ: <b>" + esc(c.interest) + "</b></span>";
+      if (c.budget) meta += "<span>الميزانية: <b>" + esc(c.budget) + "</b></span>";
+      meta += followupHTML(c);
+      return '<article class="card">' +
+        '<div class="card-head"><h3>' + esc(c.name) + '</h3>' +
+        '<span class="badge s-' + esc(c.stage) + '">' + stageLabel(c.stage) + "</span></div>" +
+        (meta ? '<div class="meta">' + meta + "</div>" : "") +
+        (c.notes ? '<div class="notes">' + esc(c.notes) + "</div>" : "") +
+        '<div class="card-acts">' + actionButtons(c) + "</div></article>";
+    }).join("");
+
+    var empty = $("emptyState");
+    if (list.length === 0) {
+      empty.hidden = false;
+      if (customers.length === 0) {
+        $("emptyTitle").textContent = "لسه مفيش عملاء";
+        $("emptyText").textContent = "ضيف أول عميل وابدأ تابع مراحله ومتابعاته من هنا.";
+        $("emptyAddBtn").hidden = false;
+      } else {
+        $("emptyTitle").textContent = "مفيش نتائج مطابقة";
+        $("emptyText").textContent = "جرّب تغيّر كلمة البحث أو الفلتر.";
+        $("emptyAddBtn").hidden = true;
+      }
+    } else {
+      empty.hidden = true;
+    }
+  }
+
+  function render(){
+    renderStats(); renderChips(); renderDue(); renderList();
+    updateDocTitle(); checkDueNotifications();
+  }
+
+  /* ---------- Overlays ---------- */
+  function openOverlay(id){ $(id).classList.add("open"); }
+  function closeOverlay(el){ el.classList.remove("open"); }
+  document.querySelectorAll(".overlay").forEach(function(ov){
+    ov.addEventListener("click", function(e){ if (e.target === ov) closeOverlay(ov); });
+    ov.querySelectorAll("[data-close]").forEach(function(btn){
+      btn.addEventListener("click", function(){ closeOverlay(ov); });
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape")
+      document.querySelectorAll(".overlay.open").forEach(closeOverlay);
+  });
+
+  /* ---------- Stage selects ---------- */
+  function fillStageSelect(sel){
+    sel.innerHTML = STAGES.map(function(s){
+      return '<option value="' + s.id + '">' + s.label + "</option>";
+    }).join("");
+  }
+  fillStageSelect($("fStage"));
+  fillStageSelect($("dStage"));
+
+  /* ---------- Add / edit ---------- */
+  function openForm(c){
+    $("formTitle").textContent = c ? "تعديل عميل" : "إضافة عميل";
+    $("fId").value = c ? c.id : "";
+    $("fName").value = c ? c.name : "";
+    $("fPhone").value = c ? (c.phone || "") : "";
+    $("fEmail").value = c ? (c.email || "") : "";
+    $("fStage").value = c ? c.stage : "new";
+    $("fFollowup").value = c ? (c.followup || "") : "";
+    $("fInterest").value = c ? (c.interest || "") : "";
+    $("fBudget").value = c ? (c.budget || "") : "";
+    $("fSource").value = c ? (c.source || "") : "";
+    $("fNotes").value = c ? (c.notes || "") : "";
+    openOverlay("formOverlay");
+    setTimeout(function(){ $("fName").focus(); }, 60);
+  }
+
+  $("customerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var id = $("fId").value;
+    var data = {
+      name: $("fName").value.trim(),
+      phone: latinDigits($("fPhone").value).trim(),
+      email: $("fEmail").value.trim(),
+      stage: $("fStage").value,
+      followup: $("fFollowup").value,
+      interest: $("fInterest").value.trim(),
+      budget: $("fBudget").value.trim(),
+      source: $("fSource").value.trim(),
+      notes: $("fNotes").value.trim()
+    };
+    if (!data.name) return;
+    if (id) {
+      var c = byId(id);
+      if (c) Object.assign(c, data);
+      toast("اتحفظت تعديلات " + data.name);
+    } else {
+      data.id = uid();
+      data.createdAt = Date.now();
+      data.logs = [];
+      customers.unshift(data);
+      toast("اتضاف " + data.name + " ✓");
+    }
+    save(); render();
+    closeOverlay($("formOverlay"));
+    if (detailId && detailId === id) openDetail(id);
+  });
+
+  $("addBtn").addEventListener("click", function(){ openForm(null); });
+  $("emptyAddBtn").addEventListener("click", function(){ openForm(null); });
+
+  /* ---------- Detail ---------- */
+  function openDetail(id){
+    var c = byId(id);
+    if (!c) return;
+    detailId = id;
+    $("detailName").textContent = c.name;
+    var badge = $("detailBadge");
+    badge.textContent = stageLabel(c.stage);
+    badge.className = "badge s-" + c.stage;
+
+    var rows = [
+      ["الموبايل", c.phone], ["الإيميل", c.email],
+      ["مهتم بـ", c.interest], ["الميزانية", c.budget],
+      ["جه منين", c.source], ["اتضاف", c.createdAt ? fmtDate(new Date(c.createdAt).toISOString().slice(0,10)) : ""],
+      ["ملحوظات", c.notes]
+    ].filter(function(r){ return r[1]; });
+    $("detailMeta").innerHTML = rows.length
+      ? rows.map(function(r){
+          return '<div><div class="k">' + r[0] + '</div><div class="v">' + esc(r[1]) + "</div></div>";
+        }).join("")
+      : '<div class="log-empty">مفيش بيانات إضافية — دوس «تعديل البيانات» وكمّلها.</div>';
+
+    $("dStage").value = c.stage;
+    $("dFollowup").value = c.followup || "";
+    var phone = (c.phone || "").trim();
+    var hasPhone = !!phoneDigits(phone);
+    $("dCall").style.display = hasPhone ? "" : "none";
+    $("dWhats").style.display = hasPhone ? "" : "none";
+    if (hasPhone) {
+      $("dCall").href = "tel:" + telNumber(phone);
+      $("dCall").setAttribute("data-call", telNumber(phone));
+      $("dWhats").href = "https://wa.me/" + whatsNumber(phone);
+    }
+
+    var logs = (c.logs || []).slice().sort(function(a,b){
+      return (b.date || "") < (a.date || "") ? -1 : 1;
+    });
+    $("logList").innerHTML = logs.length
+      ? logs.map(function(l){
+          return '<div class="log-item"><div class="log-head"><span class="log-type">' + esc(l.type) +
+            "</span><span>" + esc(fmtDate(l.date)) + "</span></div><div>" + esc(l.text) + "</div></div>";
+        }).join("")
+      : '<div class="log-empty">لسه مفيش تواصل مسجل مع العميل ده.</div>';
+
+    $("logDate").value = todayISO();
+    $("logText").value = "";
+    openOverlay("detailOverlay");
+  }
+
+  $("dStage").addEventListener("change", function(){
+    var c = byId(detailId);
+    if (!c) return;
+    c.stage = this.value;
+    save(); render(); openDetail(detailId);
+    toast(c.name + " بقى: " + stageLabel(c.stage));
+  });
+  $("dFollowup").addEventListener("change", function(){
+    var c = byId(detailId);
+    if (!c) return;
+    c.followup = this.value;
+    save(); render();
+    toast(this.value ? "المتابعة الجاية: " + fmtDate(this.value) : "اتلغى ميعاد المتابعة");
+  });
+  $("dEdit").addEventListener("click", function(){
+    var c = byId(detailId);
+    if (c) openForm(c);
+  });
+
+  $("logForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = byId(detailId);
+    if (!c) return;
+    if (!Array.isArray(c.logs)) c.logs = [];
+    c.logs.unshift({
+      id: uid(),
+      type: $("logType").value,
+      date: $("logDate").value || todayISO(),
+      text: $("logText").value.trim()
+    });
+    save(); openDetail(detailId);
+    toast("اتسجل التواصل ✓");
+  });
+
+  /* ---------- Card actions (delegated) ---------- */
+  document.addEventListener("click", function(e){
+    var call = e.target.closest("[data-call]");
+    if (call) handleCallClick(call.getAttribute("data-call"));
+    var chip = e.target.closest(".chip");
+    if (chip) { filterStage = chip.getAttribute("data-stage"); renderChips(); renderList(); return; }
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    var c = byId(btn.getAttribute("data-id"));
+    if (!c) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "detail") openDetail(c.id);
+    else if (action === "edit") openForm(c);
+    else if (action === "delete") {
+      deleteId = c.id;
+      $("deleteText").textContent = "هتحذف «" + c.name + "» وسجل تواصله نهائياً، ومش هتقدر ترجّعه.";
+      openOverlay("deleteOverlay");
+    }
+  });
+
+  $("confirmDelete").addEventListener("click", function(){
+    var c = byId(deleteId);
+    customers = customers.filter(function(x){ return x.id !== deleteId; });
+    if (detailId === deleteId) { detailId = null; closeOverlay($("detailOverlay")); }
+    deleteId = null;
+    save(); render();
+    closeOverlay($("deleteOverlay"));
+    toast(c ? "اتحذف " + c.name : "اتحذف العميل");
+  });
+
+  $("searchInput").addEventListener("input", function(){
+    search = this.value;
+    renderList();
+  });
+
+  /* ---------- Downloads ---------- */
+  function downloadBlob(content, filename, type){
+    var blob = new Blob([content], {type: type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+
+  $("downloadBtn").addEventListener("click", function(){
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll(".overlay").forEach(function(ov){ ov.classList.remove("open"); });
+    ["list","dueList","logList","detailMeta","chips"].forEach(function(id){
+      var el = clone.querySelector("#" + id);
+      if (el) el.innerHTML = "";
+    });
+    var toastEl = clone.querySelector("#toast");
+    if (toastEl) { toastEl.classList.remove("show"); toastEl.querySelector("span").textContent = ""; }
+    var searchEl = clone.querySelector("#searchInput");
+    if (searchEl) searchEl.removeAttribute("value");
+    var titleEl = clone.querySelector("title");
+    if (titleEl) titleEl.textContent = "CRM بسيط";
+    var notifStatusEl = clone.querySelector("#notifStatus");
+    if (notifStatusEl) notifStatusEl.textContent = "";
+    downloadBlob("<!doctype html>\n" + clone.outerHTML, "CRM.html", "text/html;charset=utf-8");
+    toast("نزل ملف CRM.html — افتحه في المتصفح وابدأ ✓");
+  });
+
+  $("csvBtn").addEventListener("click", function(){
+    if (!customers.length) { toast("مفيش عملاء لسه عشان تصدّرهم."); return; }
+    function cell(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }
+    var head = ["الاسم","الموبايل","الإيميل","المرحلة","مهتم بـ","الميزانية","المصدر","المتابعة الجاية","ملحوظات"];
+    var lines = [head.map(cell).join(",")];
+    customers.forEach(function(c){
+      lines.push([c.name,c.phone,c.email,stageLabel(c.stage),c.interest,c.budget,c.source,c.followup,c.notes].map(cell).join(","));
+    });
+    downloadBlob("\uFEFF" + lines.join("\r\n"), "customers.csv", "text/csv;charset=utf-8");
+    toast("نزل ملف العملاء CSV ✓");
+  });
+
+  $("backupBtn").addEventListener("click", function(){
+    downloadBlob(JSON.stringify({app:"simple-crm",version:1,exportedAt:new Date().toISOString(),customers:customers}, null, 2),
+      "crm-backup-" + todayISO() + ".json", "application/json;charset=utf-8");
+    toast("نزلت النسخة الاحتياطية ✓");
+  });
+
+  $("restoreBtn").addEventListener("click", function(){ $("restoreFile").click(); });
+  $("restoreFile").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(reader.result);
+        var arr = Array.isArray(data) ? data : data.customers;
+        if (!Array.isArray(arr)) throw new Error("bad");
+        customers = arr.filter(function(c){ return c && c.name; }).map(function(c){
+          return {
+            id: uid(), name: String(c.name), phone: latinDigits(c.phone || ""), email: c.email || "",
+            stage: STAGES.some(function(s){ return s.id === c.stage; }) ? c.stage : "new",
+            followup: c.followup || "", interest: c.interest || "", budget: c.budget || "",
+            source: c.source || "", notes: c.notes || "",
+            createdAt: c.createdAt || Date.now(),
+            logs: Array.isArray(c.logs) ? c.logs : []
+          };
+        });
+        save(); render();
+        toast("اتستورد " + customers.length + " عميل ✓");
+      } catch(e){
+        toast("الملف ده مش نسخة احتياطية سليمة.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
