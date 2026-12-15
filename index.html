@@ -344,6 +344,53 @@
     .floral-field .f4{display:none}
     .header-floral{top:-52px;inset-inline-start:-70px;opacity:.7}
   }
+
+  /* ---- Lock screen: same burgundy velvet + magnolia relief ---- */
+  [hidden]{display:none!important}
+  .lock-screen{
+    position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;
+    padding:24px 16px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .lock-card{
+    position:relative;overflow:hidden;width:100%;max-width:430px;
+    background:linear-gradient(165deg,#521622,#3a0a13);
+    border:1px solid var(--line);border-radius:20px;
+    padding:34px 28px 26px;box-shadow:0 30px 70px -24px rgba(0,0,0,.9);
+  }
+  .lock-floral{
+    position:absolute;pointer-events:none;width:430px;height:auto;
+    top:-88px;inset-inline-start:-70px;
+    color:rgba(172,70,84,.55);opacity:.8;
+    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.55)) drop-shadow(-1px -1px 0 rgba(255,210,190,.09));
+  }
+  .lock-card>*:not(.lock-floral){position:relative;z-index:1}
+  .lock-icon{
+    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(180deg,#ecd09a,#cfa14f);color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 12px 26px -12px rgba(217,178,106,.55);
+  }
+  .lock-brand{color:var(--gold-soft);font-weight:800;font-size:.95rem;margin:0 0 2px}
+  .lock-title{font-size:1.65rem;font-weight:800;color:#fff3df;margin:0;text-shadow:0 1px 10px rgba(20,1,5,.65)}
+  .lock-title::after{
+    content:"";display:block;width:64px;height:3px;border-radius:999px;margin-top:9px;
+    background:linear-gradient(90deg,var(--gold),rgba(217,178,106,0));
+  }
+  .lock-sub{color:var(--muted);margin:10px 0 20px;font-size:.96rem}
+  .lock-form{display:grid;gap:13px}
+  .lock-error{
+    background:var(--red-soft);border:1px solid rgba(255,176,163,.5);color:#ffd9d2;
+    border-radius:12px;padding:10px 14px;font-size:.92rem;font-weight:700;
+  }
+  .lock-submit{width:100%;justify-content:center;min-height:50px;font-size:1.02rem;margin-top:4px}
+  .lock-warn{color:var(--amber);font-size:.88rem;margin:14px 0 0;font-weight:700}
+  .lock-note{
+    color:var(--muted);font-size:.85rem;line-height:1.6;margin:16px 0 0;
+    border-top:1px solid rgba(216,178,106,.25);padding-top:14px;
+  }
+  @keyframes lock-shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+  .lock-card.shake{animation:lock-shake .28s ease 2}
+  @media (max-width:640px){.lock-card{padding:28px 20px 22px}.lock-title{font-size:1.45rem}}
+  @media (prefers-reduced-motion:reduce){.lock-card.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -389,7 +436,35 @@
   <svg class="f3" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
   <svg class="f4" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
 </div>
-<div class="wrap">
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card" id="lockCard">
+    <svg class="lock-floral" viewBox="0 0 620 220" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M618 150 C500 118 420 128 330 104 C240 80 150 92 40 66"/>
+        <path d="M470 128 C400 152 320 150 240 168"/>
+      </g>
+      <use href="#magnolia" transform="translate(512 104) scale(.92)"/>
+      <use href="#sprig" transform="translate(322 116) rotate(74) scale(.7)"/>
+      <use href="#magnolia" transform="translate(138 116) rotate(-16) scale(.46)" opacity=".55"/>
+    </svg>
+    <div class="lock-icon" aria-hidden="true">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <p class="lock-brand">CRM بسيط</p>
+    <h2 class="lock-title" id="lockTitle">اعمل حسابك</h2>
+    <p class="lock-sub" id="lockSub"></p>
+    <form class="lock-form" id="authForm" novalidate>
+      <div class="field"><label for="authUser">اليوزر نيم</label><input id="authUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="اختار يوزر نيم" /></div>
+      <div class="field"><label for="authPass">الباسورد</label><input id="authPass" type="password" autocomplete="new-password" placeholder="اكتب الباسورد" /></div>
+      <div class="field" id="authConfirmField"><label for="authConfirm">أكّد الباسورد</label><input id="authConfirm" type="password" autocomplete="new-password" placeholder="اكتب الباسورد تاني" /></div>
+      <div class="lock-error" id="authError" role="alert" hidden></div>
+      <button class="btn primary lock-submit" id="authSubmit" type="submit">اعمل الحساب وادخل</button>
+    </form>
+    <p class="lock-warn" id="lockWarn" hidden>احفظ الباسورد في مكان أمان — مفيش طريقة لاسترجاعه لو نسيته.</p>
+    <p class="lock-note">الحساب والبيانات محفوظة في متصفح الجهاز ده بس، فالقفل ده بيحمي الصفحة على الجهاز ده. لو غيّرت الجهاز أو مسحت بيانات المتصفح هتعمل حساب من جديد، فخد «نسخة احتياطية» من بياناتك كل فترة.</p>
+  </div>
+</div>
+<div class="wrap" id="appWrap" hidden>
   <header class="top">
     <svg class="header-floral" viewBox="0 0 620 220" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -408,6 +483,10 @@
       <button class="btn primary" id="addBtn" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         إضافة عميل
+      </button>
+      <button class="btn" id="logoutBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        تسجيل خروج
       </button>
     </div>
   </header>
@@ -556,13 +635,21 @@
     return id;
   }
 
-  /* Storage: the downloaded file (opened from disk) saves in the browser.
-     Anywhere else (this preview) data lives only for the session. */
-  var IS_FILE = location.protocol === "file:";
+  /* Storage: the account and the customers live in this browser's
+     localStorage (the hosted copy has no server). If storage is
+     blocked, fall back to memory for the session. */
+  var PERSIST = (function(){
+    try {
+      var k = "__crm_storage_test__";
+      localStorage.setItem(k, "1");
+      localStorage.removeItem(k);
+      return true;
+    } catch(e){ return false; }
+  })();
   var KEY = "simple-crm-customers-v1";
   var memory = [];
   function load(){
-    if (!IS_FILE) return memory;
+    if (!PERSIST) return memory;
     try {
       var raw = localStorage.getItem(KEY);
       var data = raw ? JSON.parse(raw) : [];
@@ -570,12 +657,13 @@
     } catch(e){ return memory; }
   }
   function save(){
-    if (!IS_FILE) { memory = customers; return; }
+    if (!PERSIST) { memory = customers; return; }
     try { localStorage.setItem(KEY, JSON.stringify(customers)); }
     catch(e){ toast("المتصفح مقدرش يحفظ البيانات — خد نسخة احتياطية دلوقتي."); }
   }
 
-  var customers = load();
+  var customers = [];
+  var unlocked = false;
   var filterStage = "all";
   var search = "";
   var detailId = null;
@@ -671,7 +759,7 @@
      notifies when the day rolls over. */
   var NOTIF_KEY = "simple-crm-notified-v1";
   var notified = (function(){
-    if (!IS_FILE) return {};
+    if (!PERSIST) return {};
     try {
       var data = JSON.parse(localStorage.getItem(NOTIF_KEY) || "{}");
       return (data && typeof data === "object") ? data : {};
@@ -682,7 +770,7 @@
     Object.keys(notified).forEach(function(id){
       if (String(notified[id]).slice(-10) !== t) delete notified[id];
     });
-    if (!IS_FILE) return;
+    if (!PERSIST) return;
     try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notified)); } catch(e){}
   }
   function notifSupported(){ return "Notification" in window; }
@@ -787,17 +875,17 @@
       }).catch(function(){});
     } catch(e){}
   }
-  setInterval(function(){ checkDueNotifications(); updateDocTitle(); }, 60 * 1000);
+  setInterval(function(){ if (!unlocked) return; checkDueNotifications(); updateDocTitle(); }, 60 * 1000);
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden) { checkDueNotifications(); updateDocTitle(); }
+    if (!document.hidden && unlocked) { checkDueNotifications(); updateDocTitle(); }
   });
-  renderNotifBar();
-
   /* ---------- Mode note ---------- */
-  if (IS_FILE) {
-    $("modeNote").innerHTML = "<b>شغال من ملفك ✓</b><span>بياناتك بتتحفظ تلقائياً في المتصفح ده على الجهاز ده. خد «نسخة احتياطية» كل فترة عشان تبقى في الأمان لو غيّرت الجهاز أو مسحت بيانات المتصفح.</span>";
-  } else {
-    $("modeNote").innerHTML = "<b>نسخة تجريبية</b><span>جرّب تضيف عملاء وتتابعهم هنا. البيانات في النسخة دي بتفضل موجودة طول ما الصفحة مفتوحة بس، فخد «نسخة احتياطية» قبل ما تقفلها لو عايز تحتفظ بيها.</span>";
+  function renderModeNote(){
+    if (PERSIST) {
+      $("modeNote").innerHTML = "<b>بياناتك على جهازك ✓</b><span>حسابك وعملاءك محفوظين تلقائياً في متصفح الجهاز ده. خد «نسخة احتياطية» كل فترة عشان تبقى في الأمان لو غيّرت الجهاز أو مسحت بيانات المتصفح.</span>";
+    } else {
+      $("modeNote").innerHTML = "<b>المتصفح مانع الحفظ</b><span>المتصفح ده مش سامح بحفظ البيانات، فهي هتفضل موجودة طول ما الصفحة مفتوحة بس. خد «نسخة احتياطية» قبل ما تقفلها لو عايز تحتفظ بيها.</span>";
+    }
   }
 
   /* ---------- Rendering ---------- */
@@ -1169,7 +1257,178 @@
     reader.readAsText(file);
   });
 
-  render();
+  /* ---------- Lock: username + password ----------
+     First visit on this device creates the account; after that the
+     login screen gates everything. The password is stored only as a
+     salted SHA-256 hash in localStorage, never in plain text. The
+     session lives in sessionStorage, so it survives a page refresh
+     in the same tab and ends on logout (or when the tab closes). */
+  var ACCOUNT_KEY = "simple-crm-account-v1";
+  var SESSION_KEY = "simple-crm-session-v1";
+  var accountMemory = null;
+  var sessionMemory = null;
+
+  /* Compact SHA-256 (works everywhere, incl. contexts where
+     crypto.subtle is unavailable). Input is a binary string. */
+  var sha256 = function a(b){function c(a,b){return a>>>b|a<<32-b}for(var d,e,f=Math.pow,g=f(2,32),h="length",i="",j=[],k=8*b[h],l=a.h=a.h||[],m=a.k=a.k||[],n=m[h],o={},p=2;64>n;p++)if(!o[p]){for(d=0;313>d;d+=p)o[d]=p;l[n]=f(p,.5)*g|0,m[n++]=f(p,1/3)*g|0}for(b+="\x80";b[h]%64-56;)b+="\x00";for(d=0;d<b[h];d++){if(e=b.charCodeAt(d),e>>8)return;j[d>>2]|=e<<(3-d)%4*8}for(j[j[h]]=k/g|0,j[j[h]]=k,e=0;e<j[h];){var q=j.slice(e,e+=16),r=l;for(l=l.slice(0,8),d=0;64>d;d++){var s=q[d-15],t=q[d-2],u=l[0],v=l[4],w=l[7]+(c(v,6)^c(v,11)^c(v,25))+(v&l[5]^~v&l[6])+m[d]+(q[d]=16>d?q[d]:q[d-16]+(c(s,7)^c(s,18)^s>>>3)+q[d-7]+(c(t,17)^c(t,19)^t>>>10)|0),x=(c(u,2)^c(u,13)^c(u,22))+(u&l[1]^u&l[2]^l[1]&l[2]);l=[w+x|0].concat(l),l[4]=l[4]+w|0}for(d=0;8>d;d++)l[d]=l[d]+r[d]|0}for(d=0;8>d;d++)for(e=3;e+1;e--){var y=l[d]>>8*e&255;i+=(16>y?0:"")+y.toString(16)}return i};
+
+  function hashPassword(salt, password){
+    var utf8 = unescape(encodeURIComponent(salt + ":" + password));
+    return sha256(utf8);
+  }
+  function makeSalt(){
+    var bytes = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(bytes, function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  function normUser(u){ return String(u || "").trim().toLowerCase(); }
+
+  function loadAccount(){
+    if (!PERSIST) return accountMemory;
+    try {
+      var data = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null");
+      return (data && data.username && data.salt && data.hash) ? data : null;
+    } catch(e){ return accountMemory; }
+  }
+  function saveAccount(account){
+    accountMemory = account;
+    if (!PERSIST) return;
+    try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account)); } catch(e){}
+  }
+  function getSessionUser(){
+    try { return sessionStorage.getItem(SESSION_KEY) || sessionMemory; }
+    catch(e){ return sessionMemory; }
+  }
+  function setSessionUser(username){
+    sessionMemory = username;
+    try { sessionStorage.setItem(SESSION_KEY, username); } catch(e){}
+  }
+  function clearSession(){
+    sessionMemory = null;
+    try { sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+  }
+
+  var authMode = "setup";
+  function showAuthError(msg){
+    var err = $("authError");
+    err.textContent = msg;
+    err.hidden = false;
+    var card = $("lockCard");
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+  }
+  function clearAuthError(){ $("authError").hidden = true; }
+
+  function showLock(){
+    unlocked = false;
+    var account = loadAccount();
+    authMode = account ? "login" : "setup";
+    if (account) $("authUser").value = account.username;
+    $("lockTitle").textContent = account ? "تسجيل الدخول" : "اعمل حسابك";
+    $("lockSub").textContent = account
+      ? "اكتب اليوزر نيم والباسورد بتوعك عشان تدخل على عملاءك."
+      : "أول مرة على الجهاز ده — اختار يوزر نيم وباسورد عشان تقفل بيهم بياناتك.";
+    $("authSubmit").textContent = account ? "دخول" : "اعمل الحساب وادخل";
+    $("authConfirmField").hidden = !!account;
+    $("lockWarn").hidden = !!account;
+    $("authPass").setAttribute("autocomplete", account ? "current-password" : "new-password");
+    $("authPass").value = "";
+    $("authConfirm").value = "";
+    clearAuthError();
+    $("appWrap").hidden = true;
+    $("lockScreen").hidden = false;
+    document.title = "CRM بسيط — تسجيل الدخول";
+    setTimeout(function(){
+      ($("authUser").value ? $("authPass") : $("authUser")).focus();
+    }, 60);
+  }
+
+  function unlockApp(){
+    unlocked = true;
+    customers = load();
+    $("lockScreen").hidden = true;
+    $("appWrap").hidden = false;
+    renderModeNote();
+    renderNotifBar();
+    render();
+  }
+
+  function lockApp(){
+    clearSession();
+    customers = [];
+    detailId = null;
+    deleteId = null;
+    filterStage = "all";
+    search = "";
+    $("searchInput").value = "";
+    $("list").innerHTML = "";
+    $("dueList").innerHTML = "";
+    $("chips").innerHTML = "";
+    $("detailName").textContent = "";
+    $("logList").innerHTML = "";
+    document.querySelectorAll(".overlay.open").forEach(closeOverlay);
+    showLock();
+    toast("اتسجل خروجك ✓");
+  }
+
+  ["authUser", "authPass", "authConfirm"].forEach(function(id){
+    $(id).addEventListener("input", clearAuthError);
+  });
+
+  $("authForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var username = $("authUser").value.trim();
+    var password = $("authPass").value;
+    if (!username) { showAuthError("اكتب اليوزر نيم الأول."); $("authUser").focus(); return; }
+    if (!password) { showAuthError("اكتب الباسورد."); $("authPass").focus(); return; }
+
+    if (authMode === "setup") {
+      if (password.length < 4) {
+        showAuthError("الباسورد قصير — خليه 4 حروف أو أرقام على الأقل.");
+        $("authPass").focus(); return;
+      }
+      if (password !== $("authConfirm").value) {
+        showAuthError("الباسورد وتأكيده مش زي بعض — اكتبهم تاني.");
+        $("authConfirm").focus(); return;
+      }
+      var salt = makeSalt();
+      saveAccount({username: username, salt: salt, hash: hashPassword(salt, password)});
+      setSessionUser(username);
+      unlockApp();
+      toast("اتعمل حسابك ودخلت ✓");
+    } else {
+      var account = loadAccount();
+      if (!account) { showLock(); return; }
+      if (normUser(username) !== normUser(account.username) ||
+          hashPassword(account.salt, password) !== account.hash) {
+        showAuthError("اليوزر نيم أو الباسورد غلط — جرّب تاني.");
+        $("authPass").value = "";
+        $("authPass").focus();
+        return;
+      }
+      setSessionUser(account.username);
+      unlockApp();
+      toast("أهلاً بيك تاني ✓");
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", lockApp);
+
+  (function initAuth(){
+    var account = loadAccount();
+    var sessionUser = getSessionUser();
+    if (account && sessionUser && normUser(sessionUser) === normUser(account.username)) {
+      unlockApp();
+    } else {
+      if (sessionUser) clearSession();
+      if (account) $("authUser").value = account.username;
+      showLock();
+    }
+  })();
 })();
 </script>
 </body>
