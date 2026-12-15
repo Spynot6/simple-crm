@@ -3,39 +3,50 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#2b050b" />
 <link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <title>CRM بسيط</title>
 <style>
+  /* Burgundy velvet identity, inspired by the reference photo:
+     near-black wine shadows, scattered crimson sheen, warm gold trim. */
   :root{
-    --bg:#eef2f4; --surface:#ffffff; --surface2:#f6f9fa; --ink:#14232b; --muted:#5d7180;
-    --line:#dce5ea; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0f2f0;
-    --amber:#b45309; --amber-soft:#fdf0dd; --red:#b3261e; --red-soft:#fbe9e7;
-    --green:#1e7d46; --green-soft:#e2f3e8; --blue:#1d5fa8; --blue-soft:#e3edf8;
-    --violet:#6d4fa1; --violet-soft:#eee8f7; --gray-soft:#e9eef1;
-    --shadow:0 1px 2px rgba(20,35,43,.06),0 8px 24px -12px rgba(20,35,43,.18);
-    --radius:14px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1419; --surface:#16212a; --surface2:#1b2934; --ink:#e8f0f4; --muted:#93a7b4;
-      --line:#273945; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123b36;
-      --amber:#f5b45a; --amber-soft:#3a2a12; --red:#ff9d94; --red-soft:#3d1a17;
-      --green:#7bd8a4; --green-soft:#14301f; --blue:#8fc0f2; --blue-soft:#16293f;
-      --violet:#c4aef0; --violet-soft:#2a2140; --gray-soft:#22313c;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
-    }
+    --bg:#2b050b; --surface:#47111b; --surface2:#551824; --ink:#fff7ea; --muted:#e6c9b4;
+    --line:rgba(216,178,106,.38); --accent:#d9b26a; --accent-ink:#331006; --accent-soft:#4f2415;
+    --amber:#f2c078; --amber-soft:#59300f; --red:#ffb0a3; --red-soft:#671c1c;
+    --green:#8fe0ae; --green-soft:#173d27; --blue:#a9c8f5; --blue-soft:#1d2f52;
+    --violet:#d3b8f5; --violet-soft:#38224f; --gray-soft:#5b2630;
+    --gold:#d9b26a; --gold-soft:#ecd09a;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -18px rgba(0,0,0,.75);
+    --radius:16px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;background:#1e0308}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    margin:0; color:var(--ink); min-height:100dvh;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(166,32,52,.55), transparent 60%),
+      radial-gradient(900px 620px at 0% 110%, rgba(128,18,38,.5), transparent 55%),
+      radial-gradient(640px 420px at 50% 42%, rgba(96,10,26,.35), transparent 70%),
+      linear-gradient(160deg,#3d0710 0%, #2b050b 45%, #1e0308 100%);
+    background-attachment:fixed;
+    font-family:"Tajawal","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
     line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* Fine velvet grain over the burgundy ground (suggested, not the photo itself). */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:.16; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
-  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+  ::selection{background:var(--gold);color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
   /* Header */
   header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -47,8 +58,7 @@
     border-radius:12px;border:1px solid var(--line);background:var(--surface);
     font-weight:700;font-size:.95rem;text-decoration:none;transition:filter .15s,background .15s;
   }
-  .btn:hover{filter:brightness(.97)}
-  @media (prefers-color-scheme: dark){.btn:hover{filter:brightness(1.15)}}
+  .btn:hover{filter:brightness(1.14)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .btn.small{min-height:40px;padding:7px 13px;font-size:.88rem;border-radius:10px}
   .btn.danger{color:var(--red)}
@@ -210,6 +220,79 @@
     .top-actions{width:100%}
     .top-actions .btn{flex:1;justify-content:center}
   }
+  /* ---- Velvet & gold finish ---- */
+  header.top{padding-bottom:18px;border-bottom:1px solid rgba(216,178,106,.28);margin-bottom:4px}
+  h1{font-size:2.05rem;color:#fff3df}
+  h1::after{
+    content:"";display:block;width:76px;height:3px;border-radius:999px;margin-top:9px;
+    background:linear-gradient(90deg,var(--gold),rgba(217,178,106,0));
+  }
+  .sub{color:var(--muted)}
+  h2.section{color:#fff3df}
+  .btn{
+    background:linear-gradient(180deg,rgba(255,235,205,.08),rgba(0,0,0,.14)),var(--surface);
+    color:var(--ink);
+    box-shadow:inset 0 1px 0 rgba(255,240,214,.14),0 10px 22px -14px rgba(0,0,0,.8);
+  }
+  .btn:hover{filter:brightness(1.14);border-color:rgba(216,178,106,.68)}
+  .btn.primary{
+    background:linear-gradient(180deg,#ecd09a,#cfa14f);
+    border-color:#e8c98a;color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 12px 26px -12px rgba(217,178,106,.55);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .mode-note,.notif-bar,.stat,.card{
+    background:linear-gradient(160deg,rgba(255,214,170,.07),rgba(0,0,0,.16)),var(--surface);
+  }
+  .mode-note b{color:var(--gold-soft)}
+  .notif-text b{color:#fff3df}
+  .stat{position:relative;overflow:hidden}
+  .stat::before{
+    content:"";position:absolute;top:0;inset-inline:16px;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(217,178,106,.75),transparent);
+  }
+  .stat .num{color:#fff3df}
+  .stat.warn .num{color:var(--amber)}
+  .stat.good .num{color:var(--green)}
+  .search input,.field input,.field select,.field textarea{
+    background:rgba(30,4,9,.55);color:var(--ink);
+  }
+  .search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#cfae9c;opacity:1}
+  .search input:focus,.field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,178,106,.22);
+  }
+  .chip{background:rgba(71,17,27,.72)}
+  .chip:hover{border-color:rgba(216,178,106,.68);color:var(--ink)}
+  .chip.active{
+    background:linear-gradient(180deg,#ecd09a,#cfa14f);
+    border-color:#e8c98a;color:var(--accent-ink);
+  }
+  .chip.active .count{color:var(--accent-ink)}
+  .due-item{
+    background:linear-gradient(160deg,rgba(255,214,170,.08),rgba(0,0,0,.16)),var(--amber-soft);
+    border-color:rgba(242,192,120,.48);
+  }
+  .card:hover{border-color:rgba(216,178,106,.62)}
+  .card h3{color:#fff3df}
+  .badge{border:1px solid rgba(255,240,214,.2)}
+  .badge.s-negotiating{color:var(--gold-soft)}
+  .badge.s-contracted{background:linear-gradient(180deg,#a7e8bd,#79cf97);color:#0d2b18}
+  .empty{background:rgba(71,17,27,.55);border-color:rgba(216,178,106,.45)}
+  .empty .big{color:#fff3df}
+  .overlay{background:rgba(16,1,5,.74);backdrop-filter:blur(3px)}
+  .sheet{
+    background:linear-gradient(165deg,#521622,#3a0a13);
+    border:1px solid var(--line);
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.9);
+  }
+  .sheet h2{color:#fff3df}
+  .log-item{background:rgba(30,4,9,.45)}
+  .log-item .log-type{color:var(--gold-soft)}
+  .toast span{
+    background:linear-gradient(180deg,#ecd09a,#cfa14f);
+    color:var(--accent-ink);border:1px solid #e8c98a;
+  }
+  @media (max-width:640px){h1{font-size:1.65rem}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -347,7 +430,7 @@
     <p class="sheet-sub" id="deleteText"></p>
     <div class="sheet-acts">
       <button class="btn" type="button" data-close>إلغاء</button>
-      <button class="btn primary" id="confirmDelete" type="button" style="background:var(--red);border-color:var(--red);color:#fff">أيوه، احذف</button>
+      <button class="btn primary" id="confirmDelete" type="button" style="background:var(--red);border-color:var(--red);color:#2b050b">أيوه، احذف</button>
     </div>
   </div>
 </div>
