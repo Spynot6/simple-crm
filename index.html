@@ -4,42 +4,44 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#2b050b" />
+<meta name="theme-color" content="#100c09" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <title>CRM بسيط</title>
 <style>
-  /* Burgundy velvet identity, inspired by the reference photo:
-     near-black wine shadows, scattered crimson sheen, warm gold trim. */
+  /* Geometric wood identity, inspired by the reference photo:
+     interlocking faceted timber panels in copper and warm brown,
+     blue-charcoal panels between them, deep shadows in the seams. */
   :root{
-    --bg:#2b050b; --surface:#47111b; --surface2:#551824; --ink:#fff7ea; --muted:#e6c9b4;
-    --line:rgba(216,178,106,.38); --accent:#d9b26a; --accent-ink:#331006; --accent-soft:#4f2415;
-    --amber:#f2c078; --amber-soft:#59300f; --red:#ffb0a3; --red-soft:#671c1c;
-    --green:#8fe0ae; --green-soft:#173d27; --blue:#a9c8f5; --blue-soft:#1d2f52;
-    --violet:#d3b8f5; --violet-soft:#38224f; --gray-soft:#5b2630;
-    --gold:#d9b26a; --gold-soft:#ecd09a;
+    --bg:#120e0b; --surface:#211913; --surface2:#2a2018; --ink:#fff4e3; --muted:#d9c0a6;
+    --line:rgba(208,132,66,.42); --accent:#d98a44; --accent-ink:#221105; --accent-soft:#3d2412;
+    --amber:#f0b26b; --amber-soft:#3a2610; --red:#ffab96; --red-soft:#4a2018;
+    --green:#93dfae; --green-soft:#1c3524; --blue:#a9c6e8; --blue-soft:#1f2c3d;
+    --violet:#d3b8f5; --violet-soft:#322544; --gray-soft:#38302a;
+    --gold:#d98a44; --gold-soft:#f2c184;
+    --copper:#d98a44; --copper-bright:#eda45e; --copper-soft:#f2c184; --charcoal:#171a1d;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -18px rgba(0,0,0,.75);
     --radius:16px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:#1e0308}
+  html{-webkit-text-size-adjust:100%;background:#0d0a08}
   body{
     margin:0; color:var(--ink); min-height:100dvh;
     background:
-      radial-gradient(1200px 700px at 85% -10%, rgba(166,32,52,.55), transparent 60%),
-      radial-gradient(900px 620px at 0% 110%, rgba(128,18,38,.5), transparent 55%),
-      radial-gradient(640px 420px at 50% 42%, rgba(96,10,26,.35), transparent 70%),
-      linear-gradient(160deg,#3d0710 0%, #2b050b 45%, #1e0308 100%);
+      radial-gradient(1200px 700px at 85% -10%, rgba(180,95,36,.34), transparent 60%),
+      radial-gradient(900px 620px at 0% 110%, rgba(122,66,30,.3), transparent 55%),
+      radial-gradient(680px 460px at 50% 42%, rgba(38,44,50,.32), transparent 72%),
+      linear-gradient(160deg,#1d150f 0%, #120e0b 48%, #0d0a08 100%);
     background-attachment:fixed;
     font-family:"Tajawal","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
     line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  /* Fine velvet grain over the burgundy ground (suggested, not the photo itself). */
+  /* Fine grain over the charcoal ground, echoing the wood pores. */
   body::before{
     content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    opacity:.16; mix-blend-mode:overlay;
+    opacity:.1; mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
   button,input,select,textarea{font:inherit;color:inherit}
@@ -188,7 +190,7 @@
     background:var(--surface2);outline:none;width:100%;
   }
   .field textarea{min-height:76px;resize:vertical}
-  .field select option{background:#3a0a13;color:var(--ink)}
+  .field select option{background:#241a12;color:var(--ink)}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
   .sheet-acts{display:flex;gap:10px;margin-top:18px}
   .sheet-acts .btn{flex:1;justify-content:center}
@@ -221,132 +223,127 @@
     .top-actions{width:100%}
     .top-actions .btn{flex:1;justify-content:center}
   }
-  /* ---- Velvet & gold finish ---- */
-  header.top{padding-bottom:18px;border-bottom:1px solid rgba(216,178,106,.28);margin-bottom:4px}
+  /* ---- Geometric wood finish: copper, warm brown, blue-charcoal ---- */
+  header.top{padding-bottom:18px;border-bottom:1px solid rgba(208,132,66,.34);margin-bottom:4px}
   h1{font-size:2.05rem;color:#fff3df}
   h1::after{
-    content:"";display:block;width:76px;height:3px;border-radius:999px;margin-top:9px;
-    background:linear-gradient(90deg,var(--gold),rgba(217,178,106,0));
+    content:"";display:block;width:84px;height:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--copper-bright),#b45f24 58%,rgba(180,95,36,0));
+    clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
   }
   .sub{color:var(--muted)}
   h2.section{color:#fff3df}
   .btn{
-    background:linear-gradient(180deg,rgba(255,235,205,.08),rgba(0,0,0,.14)),var(--surface);
+    background:linear-gradient(180deg,rgba(255,214,170,.07),rgba(0,0,0,.22)),var(--surface);
     color:var(--ink);
-    box-shadow:inset 0 1px 0 rgba(255,240,214,.14),0 10px 22px -14px rgba(0,0,0,.8);
+    box-shadow:inset 0 1px 0 rgba(255,226,190,.13),0 10px 22px -14px rgba(0,0,0,.85);
   }
-  .btn:hover{filter:brightness(1.14);border-color:rgba(216,178,106,.68)}
+  .btn:hover{filter:brightness(1.16);border-color:rgba(237,164,94,.72)}
   .btn.primary{
-    background:linear-gradient(180deg,#ecd09a,#cfa14f);
-    border-color:#e8c98a;color:var(--accent-ink);
-    box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 12px 26px -12px rgba(217,178,106,.55);
+    background:linear-gradient(180deg,#eda45e,#c26a2a);
+    border-color:#f0b26b;color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(255,244,224,.6),0 12px 26px -12px rgba(217,138,68,.5);
   }
-  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.primary:hover{filter:brightness(1.07)}
   .mode-note,.notif-bar,.stat,.card{
-    background:linear-gradient(160deg,rgba(255,214,170,.07),rgba(0,0,0,.16)),var(--surface);
+    background:linear-gradient(155deg,rgba(237,164,94,.07),rgba(0,0,0,.24)),var(--surface);
   }
-  .mode-note b{color:var(--gold-soft)}
+  .mode-note b{color:var(--copper-soft)}
   .notif-text b{color:#fff3df}
   .stat{position:relative;overflow:hidden}
   .stat::before{
     content:"";position:absolute;top:0;inset-inline:16px;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(217,178,106,.75),transparent);
+    background:linear-gradient(90deg,transparent,rgba(237,164,94,.8),transparent);
+  }
+  .stat::after{
+    content:"";position:absolute;top:0;inset-inline-end:0;width:26px;height:26px;
+    background:linear-gradient(225deg,rgba(217,138,68,.4),rgba(217,138,68,0) 70%);
+    clip-path:polygon(0 0,100% 0,100% 100%);
   }
   .stat .num{color:#fff3df}
   .stat.warn .num{color:var(--amber)}
   .stat.good .num{color:var(--green)}
   .search input,.field input,.field select,.field textarea{
-    background:rgba(30,4,9,.55);color:var(--ink);
+    background:rgba(12,9,7,.66);color:var(--ink);
   }
-  .search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#cfae9c;opacity:1}
+  .search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#c8a887;opacity:1}
   .search input:focus,.field input:focus,.field select:focus,.field textarea:focus{
-    border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,178,106,.22);
+    border-color:var(--copper-bright);box-shadow:0 0 0 3px rgba(217,138,68,.24);
   }
-  .chip{background:rgba(71,17,27,.72)}
-  .chip:hover{border-color:rgba(216,178,106,.68);color:var(--ink)}
+  .chip{background:rgba(33,25,19,.86)}
+  .chip:hover{border-color:rgba(237,164,94,.72);color:var(--ink)}
   .chip.active{
-    background:linear-gradient(180deg,#ecd09a,#cfa14f);
-    border-color:#e8c98a;color:var(--accent-ink);
+    background:linear-gradient(180deg,#eda45e,#c26a2a);
+    border-color:#f0b26b;color:var(--accent-ink);
   }
   .chip.active .count{color:var(--accent-ink)}
   .due-item{
-    background:linear-gradient(160deg,rgba(255,214,170,.08),rgba(0,0,0,.16)),var(--amber-soft);
-    border-color:rgba(242,192,120,.48);
+    background:linear-gradient(155deg,rgba(237,164,94,.1),rgba(0,0,0,.22)),var(--amber-soft);
+    border-color:rgba(240,178,107,.52);
   }
-  .card:hover{border-color:rgba(216,178,106,.62)}
+  .card:hover{border-color:rgba(237,164,94,.66)}
   .card h3{color:#fff3df}
-  .badge{border:1px solid rgba(255,240,214,.2)}
-  .badge.s-negotiating{color:var(--gold-soft)}
+  .badge{border:1px solid rgba(255,240,214,.18)}
+  .badge.s-negotiating{color:var(--copper-soft)}
   .badge.s-contracted{background:linear-gradient(180deg,#a7e8bd,#79cf97);color:#0d2b18}
-  .empty{background:rgba(71,17,27,.55);border-color:rgba(216,178,106,.45)}
+  .empty{background:rgba(28,21,16,.86);border-color:rgba(208,132,66,.48)}
   .empty .big{color:#fff3df}
-  .overlay{background:rgba(16,1,5,.74);backdrop-filter:blur(3px)}
+  .overlay{background:rgba(5,3,2,.78);backdrop-filter:blur(3px)}
   .sheet{
-    background:linear-gradient(165deg,#521622,#3a0a13);
+    background:linear-gradient(165deg,#2c1f15,#17120e);
     border:1px solid var(--line);
-    box-shadow:0 30px 70px -24px rgba(0,0,0,.9);
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.92);
   }
   .sheet h2{color:#fff3df}
-  .log-item{background:rgba(30,4,9,.45)}
-  .log-item .log-type{color:var(--gold-soft)}
+  .log-item{background:rgba(12,9,7,.5)}
+  .log-item .log-type{color:var(--copper-soft)}
   .toast span{
-    background:linear-gradient(180deg,#ecd09a,#cfa14f);
-    color:var(--accent-ink);border:1px solid #e8c98a;
+    background:linear-gradient(180deg,#eda45e,#c26a2a);
+    color:var(--accent-ink);border:1px solid #f0b26b;
   }
   @media (max-width:640px){h1{font-size:1.65rem}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-  /* ---- Embossed magnolia finish, after the tonal floral reference ----
-     Line-art blooms in the same wine family as the ground: clearest
-     around the title, barely-there behind the customer strips. */
-  html{background:#1d0308}
-  body{
-    overflow-x:clip;
-    background:
-      radial-gradient(1100px 680px at 88% -12%, rgba(133,28,45,.42), transparent 62%),
-      radial-gradient(900px 640px at -5% 108%, rgba(105,17,33,.4), transparent 56%),
-      radial-gradient(680px 460px at 52% 40%, rgba(82,11,24,.3), transparent 72%),
-      linear-gradient(165deg,#380811 0%, #2a050c 48%, #1d0308 100%);
-    background-attachment:fixed;
-  }
+  /* ---- Faceted timber panels (hand-drawn SVG, after the reference) ----
+     Clearest around the title and on the lock card; barely-there and
+     dark behind the customer strips so the text stays easy to read. */
+  html{background:#0d0a08}
+  body{overflow-x:clip}
   .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
-  .floral-field{
+  .geo-field{
     position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-    color:rgba(148,52,66,.5);
   }
-  .floral-field svg{
+  .geo-field svg{
     position:absolute;display:block;
-    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.5)) drop-shadow(-1px -1px 0 rgba(255,205,185,.07));
+    filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));
   }
-  .floral-field .f1{width:540px;top:-120px;inset-inline-start:-130px;opacity:.34}
-  .floral-field .f2{width:460px;top:30%;inset-inline-end:-190px;opacity:.26;transform:rotate(18deg)}
-  .floral-field .f3{width:620px;bottom:-210px;inset-inline-start:6%;opacity:.3;transform:rotate(-12deg)}
-  .floral-field .f4{width:330px;top:8%;inset-inline-end:15%;opacity:.18;transform:rotate(140deg)}
+  .geo-field .g1{width:860px;top:-150px;inset-inline-start:-220px;opacity:.3;transform:rotate(-4deg)}
+  .geo-field .g2{width:780px;top:34%;inset-inline-end:-320px;opacity:.22;transform:rotate(9deg)}
+  .geo-field .g3{width:920px;bottom:-190px;inset-inline-start:2%;opacity:.26;transform:rotate(-7deg)}
   header.top{position:relative;isolation:isolate}
-  header.top>*:not(.header-floral){position:relative;z-index:1}
-  .header-floral{
+  header.top>*:not(.header-geo){position:relative;z-index:1}
+  .header-geo{
     position:absolute;z-index:0;pointer-events:none;
-    width:min(640px,96vw);height:auto;
-    top:-64px;inset-inline-start:-46px;
-    color:rgba(172,70,84,.62);opacity:.85;
-    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.55)) drop-shadow(-1px -1px 0 rgba(255,210,190,.09));
+    width:min(680px,104vw);height:auto;
+    top:-96px;inset-inline-start:-72px;opacity:.62;
+    filter:drop-shadow(0 16px 20px rgba(0,0,0,.6));
+    -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 96%);
+    mask-image:linear-gradient(180deg,#000 52%,transparent 96%);
   }
-  h1,.sub{text-shadow:0 1px 10px rgba(20,1,5,.65)}
-  /* Strips stay near-opaque and matte so the relief never fights the text. */
+  h1,.sub{text-shadow:0 1px 12px rgba(5,2,0,.8)}
+  /* Strips stay near-opaque and matte so the panels never fight the text. */
   .mode-note,.notif-bar,.stat,.card,.due-item{
-    box-shadow:inset 0 1px 0 rgba(255,220,190,.07),inset 0 -18px 30px rgba(0,0,0,.15),var(--shadow);
+    box-shadow:inset 0 1px 0 rgba(255,226,190,.07),inset 0 -18px 30px rgba(0,0,0,.22),var(--shadow);
   }
-  .card{background:linear-gradient(160deg,rgba(255,214,170,.06),rgba(0,0,0,.18)),#45111b}
-  .empty{background:rgba(56,10,18,.82)}
+  .card{background:linear-gradient(155deg,rgba(237,164,94,.06),rgba(0,0,0,.26)),#201812}
   @media (max-width:640px){
-    .floral-field .f1{width:380px;top:-90px;inset-inline-start:-120px;opacity:.28}
-    .floral-field .f2{width:340px;inset-inline-end:-170px;opacity:.2}
-    .floral-field .f3{width:440px;bottom:-170px;opacity:.24}
-    .floral-field .f4{display:none}
-    .header-floral{top:-52px;inset-inline-start:-70px;opacity:.7}
+    .geo-field .g1{width:560px;top:-110px;inset-inline-start:-190px;opacity:.24}
+    .geo-field .g2{width:520px;inset-inline-end:-270px;opacity:.17}
+    .geo-field .g3{width:600px;bottom:-140px;opacity:.2}
+    .header-geo{top:-78px;inset-inline-start:-96px;opacity:.52}
   }
 
-  /* ---- Lock screen: same burgundy velvet + magnolia relief ---- */
+  /* ---- Lock screen: same faceted timber + copper ---- */
   [hidden]{display:none!important}
   .lock-screen{
     position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;
@@ -354,39 +351,42 @@
   }
   .lock-card{
     position:relative;overflow:hidden;width:100%;max-width:430px;
-    background:linear-gradient(165deg,#521622,#3a0a13);
+    background:linear-gradient(165deg,#2c1f15,#17120e);
     border:1px solid var(--line);border-radius:20px;
-    padding:34px 28px 26px;box-shadow:0 30px 70px -24px rgba(0,0,0,.9);
+    padding:34px 28px 26px;box-shadow:0 30px 70px -24px rgba(0,0,0,.92);
   }
-  .lock-floral{
-    position:absolute;pointer-events:none;width:430px;height:auto;
-    top:-88px;inset-inline-start:-70px;
-    color:rgba(172,70,84,.55);opacity:.8;
-    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.55)) drop-shadow(-1px -1px 0 rgba(255,210,190,.09));
+  .lock-geo{
+    position:absolute;pointer-events:none;width:520px;height:auto;
+    top:-84px;inset-inline-start:-56px;opacity:.78;
+    filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));
+    -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 94%);
+    mask-image:linear-gradient(180deg,#000 48%,transparent 94%);
   }
-  .lock-card>*:not(.lock-floral){position:relative;z-index:1}
+  .lock-card>*:not(.lock-geo){position:relative;z-index:1}
   .lock-icon{
-    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
-    background:linear-gradient(180deg,#ecd09a,#cfa14f);color:var(--accent-ink);
-    box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 12px 26px -12px rgba(217,178,106,.55);
+    width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(155deg,#eda45e,#b45f24);color:var(--accent-ink);
+    clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+    box-shadow:inset 0 1px 0 rgba(255,244,224,.6),0 12px 26px -12px rgba(217,138,68,.55);
   }
-  .lock-brand{color:var(--gold-soft);font-weight:800;font-size:.95rem;margin:0 0 2px}
-  .lock-title{font-size:1.65rem;font-weight:800;color:#fff3df;margin:0;text-shadow:0 1px 10px rgba(20,1,5,.65)}
+  .lock-brand{color:var(--copper-soft);font-weight:800;font-size:.95rem;margin:0 0 2px}
+  .lock-title{font-size:1.65rem;font-weight:800;color:#fff3df;margin:0;text-shadow:0 1px 12px rgba(5,2,0,.8)}
   .lock-title::after{
-    content:"";display:block;width:64px;height:3px;border-radius:999px;margin-top:9px;
-    background:linear-gradient(90deg,var(--gold),rgba(217,178,106,0));
+    content:"";display:block;width:72px;height:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--copper-bright),#b45f24 58%,rgba(180,95,36,0));
+    clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
   }
   .lock-sub{color:var(--muted);margin:10px 0 20px;font-size:.96rem}
   .lock-form{display:grid;gap:13px}
   .lock-error{
-    background:var(--red-soft);border:1px solid rgba(255,176,163,.5);color:#ffd9d2;
+    background:var(--red-soft);border:1px solid rgba(255,171,150,.5);color:#ffd9d2;
     border-radius:12px;padding:10px 14px;font-size:.92rem;font-weight:700;
   }
   .lock-submit{width:100%;justify-content:center;min-height:50px;font-size:1.02rem;margin-top:4px}
   .lock-warn{color:var(--amber);font-size:.88rem;margin:14px 0 0;font-weight:700}
   .lock-note{
     color:var(--muted);font-size:.85rem;line-height:1.6;margin:16px 0 0;
-    border-top:1px solid rgba(216,178,106,.25);padding-top:14px;
+    border-top:1px solid rgba(208,132,66,.3);padding-top:14px;
   }
   @keyframes lock-shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
   .lock-card.shake{animation:lock-shake .28s ease 2}
@@ -395,59 +395,53 @@
 </style>
 </head>
 <body>
-<!-- Hand-drawn magnolia relief: petals, leaves and branches reused at
-     different scales in the header and the page ground. -->
+<!-- Hand-drawn faceted timber panels: interlocking copper, warm-brown
+     and blue-charcoal polygons with wood-grain lines, reused at
+     different scales in the header, lock card and page ground. -->
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
-    <path id="petal" d="M0 0 C-24-24-28-66 0-98 C28-66 24-24 0 0 Z"/>
-    <path id="leaf" d="M0 0 C-15-20-17-52 0-78 C17-52 15-20 0 0 Z M0-4 C1-28 1-52 0-74"/>
-    <g id="magnolia" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-8 18 C-58 48-96 54-142 38 M8 20 C54 52 96 58 140 42 M0 24 C-4 66-18 96-44 124"/>
-      <use href="#leaf" transform="translate(-52 34) rotate(-64) scale(.95)"/>
-      <use href="#leaf" transform="translate(54 36) rotate(64) scale(.95)"/>
-      <use href="#leaf" transform="translate(-16 62) rotate(-24) scale(.8)"/>
-      <use href="#leaf" transform="translate(20 64) rotate(28) scale(.8)"/>
-      <use href="#petal" transform="rotate(-58) scale(.82)"/>
-      <use href="#petal" transform="rotate(58) scale(.82)"/>
-      <use href="#petal" transform="rotate(-34) scale(.96)"/>
-      <use href="#petal" transform="rotate(34) scale(.96)"/>
-      <use href="#petal" transform="rotate(-12) scale(1.05)"/>
-      <use href="#petal" transform="rotate(12) scale(1.05)"/>
-      <use href="#petal" transform="rotate(-24) scale(.62)"/>
-      <use href="#petal" transform="rotate(24) scale(.62)"/>
-      <use href="#petal" transform="scale(.68)"/>
-      <g fill="currentColor" stroke="none">
-        <circle cx="-9" cy="-8" r="2.1"/><circle cx="0" cy="-13" r="2.1"/><circle cx="9" cy="-8" r="2.1"/>
-        <circle cx="-5" cy="-1" r="2.1"/><circle cx="5" cy="-1" r="2.1"/><circle cx="0" cy="-6" r="2.1"/>
+    <g id="woodpanels" stroke="#090604" stroke-width="3" stroke-linejoin="bevel">
+      <polygon points="0,0 170,0 130,72 0,105" fill="#4a2a16"/>
+      <polygon points="170,0 330,0 300,58 130,72" fill="#1b1f23"/>
+      <polygon points="330,0 500,0 455,66 300,58" fill="#7a421e"/>
+      <polygon points="500,0 620,0 620,84 455,66" fill="#2c1c11"/>
+      <polygon points="0,105 130,72 190,140 60,220 0,220" fill="#24292e"/>
+      <polygon points="130,72 300,58 340,128 190,140" fill="#9a5524"/>
+      <polygon points="300,58 455,66 430,150 340,128" fill="#3d2716"/>
+      <polygon points="455,66 620,84 620,220 520,190 430,150" fill="#5f3619"/>
+      <polygon points="60,220 190,140 340,128 300,220" fill="#1d2124"/>
+      <polygon points="340,128 430,150 520,190 470,220 300,220" fill="#7c471f"/>
+      <polygon points="520,190 620,220 470,220" fill="#14171a"/>
+      <polygon points="130,72 300,58 262,96 168,104" fill="rgba(255,178,102,.14)" stroke="none"/>
+      <polygon points="455,66 620,84 560,132 478,112" fill="rgba(255,178,102,.1)" stroke="none"/>
+      <polygon points="0,105 130,72 104,128 0,158" fill="rgba(190,214,235,.07)" stroke="none"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M14 26 L150 14 M10 48 L140 36 M8 70 L128 56" stroke="rgba(255,205,150,.2)" stroke-width="1.6"/>
+        <path d="M188 20 L314 12 M182 40 L306 32" stroke="rgba(190,214,235,.16)" stroke-width="1.6"/>
+        <path d="M346 18 L484 12 M340 38 L470 32 M332 52 L452 50" stroke="rgba(20,8,2,.34)" stroke-width="1.7"/>
+        <path d="M516 22 L612 34 M500 44 L612 58" stroke="rgba(255,205,150,.18)" stroke-width="1.6"/>
+        <path d="M24 140 L150 104 M40 172 L168 128" stroke="rgba(190,214,235,.14)" stroke-width="1.6"/>
+        <path d="M152 92 L322 78 M164 110 L332 98 M182 126 L336 114" stroke="rgba(24,10,2,.36)" stroke-width="1.7"/>
+        <path d="M322 84 L442 90 M336 106 L436 116" stroke="rgba(255,205,150,.18)" stroke-width="1.6"/>
+        <path d="M470 96 L606 116 M458 122 L592 148 M520 172 L606 190" stroke="rgba(20,8,2,.32)" stroke-width="1.7"/>
+        <path d="M112 196 L306 152 M150 214 L322 176" stroke="rgba(190,214,235,.13)" stroke-width="1.6"/>
+        <path d="M352 152 L500 192 M338 178 L468 208" stroke="rgba(24,10,2,.34)" stroke-width="1.7"/>
       </g>
-    </g>
-    <g id="sprig" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0 130 C-18 70 16 10 0-60 C-10-105 4-140 26-168"/>
-      <use href="#leaf" transform="translate(-6 88) rotate(-58) scale(.85)"/>
-      <use href="#leaf" transform="translate(2 40) rotate(55) scale(.9)"/>
-      <use href="#leaf" transform="translate(-2 -14) rotate(-52) scale(.85)"/>
-      <use href="#leaf" transform="translate(4 -66) rotate(48) scale(.8)"/>
-      <use href="#petal" transform="translate(26 -164) rotate(18) scale(.42)"/>
+      <g fill="none" stroke="rgba(255,202,140,.38)" stroke-width="1.5">
+        <path d="M130 72 L300 58 L455 66"/>
+        <path d="M190 140 L340 128 L430 150"/>
+      </g>
     </g>
   </defs>
 </svg>
-<div class="floral-field" aria-hidden="true">
-  <svg class="f1" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
-  <svg class="f2" viewBox="-120 -200 240 360" focusable="false"><use href="#sprig"/></svg>
-  <svg class="f3" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
-  <svg class="f4" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
+<div class="geo-field" aria-hidden="true">
+  <svg class="g1" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
+  <svg class="g2" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
+  <svg class="g3" viewBox="0 0 620 220" focusable="false"><use href="#woodpanels"/></svg>
 </div>
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card" id="lockCard">
-    <svg class="lock-floral" viewBox="0 0 620 220" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M618 150 C500 118 420 128 330 104 C240 80 150 92 40 66"/>
-        <path d="M470 128 C400 152 320 150 240 168"/>
-      </g>
-      <use href="#magnolia" transform="translate(512 104) scale(.92)"/>
-      <use href="#sprig" transform="translate(322 116) rotate(74) scale(.7)"/>
-      <use href="#magnolia" transform="translate(138 116) rotate(-16) scale(.46)" opacity=".55"/>
-    </svg>
+    <svg class="lock-geo" viewBox="0 0 620 220" aria-hidden="true" focusable="false"><use href="#woodpanels"/></svg>
     <div class="lock-icon" aria-hidden="true">
       <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
     </div>
@@ -467,15 +461,7 @@
 </div>
 <div class="wrap" id="appWrap" hidden>
   <header class="top">
-    <svg class="header-floral" viewBox="0 0 620 220" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M618 150 C500 118 420 128 330 104 C240 80 150 92 40 66"/>
-        <path d="M470 128 C400 152 320 150 240 168"/>
-      </g>
-      <use href="#magnolia" transform="translate(512 104) scale(.92)"/>
-      <use href="#sprig" transform="translate(322 116) rotate(74) scale(.7)"/>
-      <use href="#magnolia" transform="translate(138 116) rotate(-16) scale(.46)" opacity=".55"/>
-    </svg>
+    <svg class="header-geo" viewBox="0 0 620 220" aria-hidden="true" focusable="false"><use href="#woodpanels"/></svg>
     <div>
       <h1>CRM بسيط</h1>
       <p class="sub">تابع عملاءك ومراحل البيع والمتابعات من مكان واحد.</p>
@@ -619,7 +605,7 @@
     <p class="sheet-sub" id="deleteText"></p>
     <div class="sheet-acts">
       <button class="btn" type="button" data-close>إلغاء</button>
-      <button class="btn primary" id="confirmDelete" type="button" style="background:var(--red);border-color:var(--red);color:#2b050b">أيوه، احذف</button>
+      <button class="btn primary" id="confirmDelete" type="button" style="background:var(--red);border-color:var(--red);color:#2b0f08">أيوه، احذف</button>
     </div>
   </div>
 </div>
