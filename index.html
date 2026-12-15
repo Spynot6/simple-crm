@@ -188,6 +188,7 @@
     background:var(--surface2);outline:none;width:100%;
   }
   .field textarea{min-height:76px;resize:vertical}
+  .field select option{background:#3a0a13;color:var(--ink)}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
   .sheet-acts{display:flex;gap:10px;margin-top:18px}
   .sheet-acts .btn{flex:1;justify-content:center}
@@ -551,10 +552,17 @@
         <div class="field"><label for="fPhone">رقم الموبايل</label><input id="fPhone" type="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" /></div>
         <div class="field"><label for="fEmail">الإيميل</label><input id="fEmail" type="email" dir="ltr" style="text-align:right" placeholder="name@mail.com" /></div>
         <div class="field"><label for="fStage">مرحلة البيع</label><select id="fStage"></select></div>
-        <div class="field"><label for="fFollowup">ميعاد المتابعة الجاية</label><input id="fFollowup" type="date" /></div>
-        <div class="field"><label for="fInterest">مهتم بـ</label><input id="fInterest" placeholder="مثال: محل تجاري أرضي" /></div>
+        <div class="field"><label for="fFollowup">تاريخ المتابعة الجاية</label><input id="fFollowup" type="date" /></div>
+        <div class="field"><label for="fFollowupTime">ساعة المتابعة</label><input id="fFollowupTime" type="time" /></div>
+        <div class="field"><label for="fInterest">مهتم بـ</label><select id="fInterest">
+          <option value="">اختر</option>
+          <option value="فندقي">فندقي</option>
+          <option value="تجاري">تجاري</option>
+          <option value="إداري">إداري</option>
+          <option value="طبي">طبي</option>
+        </select></div>
         <div class="field"><label for="fBudget">الميزانية التقريبية</label><input id="fBudget" placeholder="مثال: 3 مليون" /></div>
-        <div class="field full"><label for="fSource">جه منين؟</label><input id="fSource" placeholder="مثال: فيسبوك / ترشيح / معرض" /></div>
+        <div class="field"><label for="fSource">جه منين؟</label><input id="fSource" placeholder="مثال: فيسبوك / ترشيح / معرض" /></div>
         <div class="field full"><label for="fNotes">ملحوظات</label><textarea id="fNotes" placeholder="أي تفاصيل مهمة عن العميل…"></textarea></div>
       </div>
       <div class="sheet-acts">
@@ -575,7 +583,8 @@
     <div class="detail-meta" id="detailMeta"></div>
     <div class="form-grid">
       <div class="field"><label for="dStage">تغيير المرحلة</label><select id="dStage"></select></div>
-      <div class="field"><label for="dFollowup">المتابعة الجاية</label><input id="dFollowup" type="date" /></div>
+      <div class="field"><label for="dFollowup">تاريخ المتابعة الجاية</label><input id="dFollowup" type="date" /></div>
+      <div class="field"><label for="dFollowupTime">ساعة المتابعة</label><input id="dFollowupTime" type="time" /></div>
     </div>
     <div class="sheet-acts" style="margin-top:12px">
       <a class="btn" id="dCall" href="#">اتصال</a>
@@ -688,6 +697,26 @@
     if (p.length !== 3) return iso;
     return p[2] + "/" + p[1] + "/" + p[0];
   }
+  /* Follow-up time is stored separately as "HH:MM" (followupTime), so
+     older follow-ups without a time keep working exactly as before. */
+  function validTime(t){ return /^\d{2}:\d{2}$/.test(t || "") ? t : ""; }
+  function fmtTime(t){
+    t = validTime(t);
+    if (!t) return "";
+    var h = parseInt(t.slice(0,2), 10), m = t.slice(3,5);
+    var suffix = h < 12 ? "ص" : "م";
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ":" + m + " " + suffix;
+  }
+  function followupWhen(c){
+    if (!c.followup) return "";
+    var t = fmtTime(c.followupTime);
+    return fmtDate(c.followup) + (t ? " الساعة " + t : "");
+  }
+  function nowHHMM(){
+    var d = new Date();
+    return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
   /* Egyptian keyboards often type Arabic-Indic digits (٠١٢…); tel: and
      wa.me only understand Latin digits, so convert before building links. */
   function latinDigits(s){
@@ -740,7 +769,13 @@
     return null;
   }
   function isDue(c){
-    return c.followup && c.followup <= todayISO() && c.stage !== "contracted" && c.stage !== "closed" && c.stage !== "lost";
+    if (!c.followup || c.stage === "contracted" || c.stage === "closed" || c.stage === "lost") return false;
+    var t = todayISO();
+    if (c.followup < t) return true;
+    if (c.followup > t) return false;
+    /* Today: due from the start of the day, or at the chosen hour. */
+    var time = validTime(c.followupTime);
+    return !time || time <= nowHHMM();
   }
 
   var toastTimer = null;
@@ -813,14 +848,17 @@
     if (!notifSupported() || Notification.permission !== "granted") return 0;
     var t = todayISO();
     var fresh = customers.filter(function(c){
-      return isDue(c) && notified[c.id] !== c.followup + "|" + t;
+      return isDue(c) && notified[c.id] !== c.followup + "T" + validTime(c.followupTime) + "|" + t;
     });
     if (!fresh.length) return 0;
-    fresh.forEach(function(c){ notified[c.id] = c.followup + "|" + t; });
+    fresh.forEach(function(c){ notified[c.id] = c.followup + "T" + validTime(c.followupTime) + "|" + t; });
     saveNotified();
     if (fresh.length === 1) {
       var c = fresh[0];
-      var parts = [c.followup < t ? "متابعة متأخرة من " + fmtDate(c.followup) : "المتابعة النهاردة"];
+      var timeTxt = fmtTime(c.followupTime);
+      var parts = [c.followup < t
+        ? "متابعة متأخرة من " + followupWhen(c)
+        : "المتابعة النهاردة" + (timeTxt ? " الساعة " + timeTxt : "")];
       if (c.interest) parts.push("مهتم بـ: " + c.interest);
       if (c.phone) parts.push(c.phone);
       sendNotification("متابعة مستحقة: " + c.name, parts.join(" • "), "crm-due-" + c.id, c.id);
@@ -875,7 +913,17 @@
       }).catch(function(){});
     } catch(e){}
   }
-  setInterval(function(){ if (!unlocked) return; checkDueNotifications(); updateDocTitle(); }, 60 * 1000);
+  /* Re-check every minute: a follow-up set for a specific hour becomes
+     due (and notifies) at that hour, without needing a page refresh. */
+  var lastDueSig = null;
+  setInterval(function(){
+    if (!unlocked) return;
+    var sig = customers.filter(isDue).map(function(c){
+      return c.id + c.followup + validTime(c.followupTime);
+    }).join(",");
+    if (sig !== lastDueSig) { lastDueSig = sig; render(); }
+    else { checkDueNotifications(); updateDocTitle(); }
+  }, 60 * 1000);
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden && unlocked) { checkDueNotifications(); updateDocTitle(); }
   });
@@ -916,13 +964,18 @@
   function followupHTML(c){
     if (!c.followup) return "";
     var t = todayISO();
+    var timeTxt = fmtTime(c.followupTime);
+    var atTime = timeTxt ? " الساعة " + timeTxt : "";
     if (c.stage === "contracted" || c.stage === "closed" || c.stage === "lost")
-      return '<span>المتابعة: <b>' + esc(fmtDate(c.followup)) + "</b></span>";
+      return '<span>المتابعة: <b>' + esc(followupWhen(c)) + "</b></span>";
     if (c.followup < t)
-      return '<span class="overdue">متابعة متأخرة: ' + esc(fmtDate(c.followup)) + "</span>";
-    if (c.followup === t)
-      return '<span class="today">المتابعة النهاردة</span>';
-    return '<span>المتابعة الجاية: <b>' + esc(fmtDate(c.followup)) + "</b></span>";
+      return '<span class="overdue">متابعة متأخرة: ' + esc(followupWhen(c)) + "</span>";
+    if (c.followup === t) {
+      if (timeTxt && validTime(c.followupTime) <= nowHHMM())
+        return '<span class="overdue">متابعة مستحقة: النهاردة' + esc(atTime) + "</span>";
+      return '<span class="today">المتابعة النهاردة' + esc(atTime) + "</span>";
+    }
+    return '<span>المتابعة الجاية: <b>' + esc(followupWhen(c)) + "</b></span>";
   }
 
   function actionButtons(c){
@@ -939,10 +992,17 @@
   }
 
   function renderDue(){
-    var due = customers.filter(isDue).sort(function(a,b){ return a.followup < b.followup ? -1 : 1; });
+    var due = customers.filter(isDue).sort(function(a,b){
+      var ka = a.followup + "T" + (validTime(a.followupTime) || "00:00");
+      var kb = b.followup + "T" + (validTime(b.followupTime) || "00:00");
+      return ka < kb ? -1 : ka > kb ? 1 : 0;
+    });
     $("dueSection").hidden = due.length === 0;
     $("dueList").innerHTML = due.map(function(c){
-      var when = c.followup < todayISO() ? "متأخرة من " + esc(fmtDate(c.followup)) : "النهاردة";
+      var timeTxt = fmtTime(c.followupTime);
+      var when = c.followup < todayISO()
+        ? "متأخرة من " + esc(followupWhen(c))
+        : "النهاردة" + (timeTxt ? " الساعة " + esc(timeTxt) : "");
       return '<div class="due-item"><div><span class="who">' + esc(c.name) + '</span> ' +
         '<span class="when">' + when + "</span>" +
         (c.interest ? '<div style="color:var(--muted);font-size:.9rem">مهتم بـ: ' + esc(c.interest) + "</div>" : "") +
@@ -1035,7 +1095,24 @@
     $("fEmail").value = c ? (c.email || "") : "";
     $("fStage").value = c ? c.stage : "new";
     $("fFollowup").value = c ? (c.followup || "") : "";
-    $("fInterest").value = c ? (c.interest || "") : "";
+    $("fFollowupTime").value = c ? validTime(c.followupTime) : "";
+    /* Interest is a fixed list now; keep an older free-text value as an
+       extra option so editing that customer never silently erases it. */
+    var interestSel = $("fInterest");
+    var interestVal = c ? (c.interest || "") : "";
+    var legacy = interestSel.querySelector("option[data-legacy]");
+    if (legacy) legacy.remove();
+    var known = false;
+    for (var oi = 0; oi < interestSel.options.length; oi++)
+      if (interestSel.options[oi].value === interestVal) { known = true; break; }
+    if (interestVal && !known) {
+      var opt = document.createElement("option");
+      opt.value = interestVal;
+      opt.textContent = interestVal;
+      opt.setAttribute("data-legacy", "1");
+      interestSel.appendChild(opt);
+    }
+    interestSel.value = interestVal;
     $("fBudget").value = c ? (c.budget || "") : "";
     $("fSource").value = c ? (c.source || "") : "";
     $("fNotes").value = c ? (c.notes || "") : "";
@@ -1052,12 +1129,15 @@
       email: $("fEmail").value.trim(),
       stage: $("fStage").value,
       followup: $("fFollowup").value,
+      followupTime: validTime($("fFollowupTime").value),
       interest: $("fInterest").value.trim(),
       budget: $("fBudget").value.trim(),
       source: $("fSource").value.trim(),
       notes: $("fNotes").value.trim()
     };
     if (!data.name) return;
+    /* An hour with no date means today at that hour. */
+    if (data.followupTime && !data.followup) data.followup = todayISO();
     if (id) {
       var c = byId(id);
       if (c) Object.assign(c, data);
@@ -1101,6 +1181,7 @@
 
     $("dStage").value = c.stage;
     $("dFollowup").value = c.followup || "";
+    $("dFollowupTime").value = validTime(c.followupTime);
     var phone = (c.phone || "").trim();
     var hasPhone = !!phoneDigits(phone);
     $("dCall").style.display = hasPhone ? "" : "none";
@@ -1137,8 +1218,20 @@
     var c = byId(detailId);
     if (!c) return;
     c.followup = this.value;
+    if (!this.value) { c.followupTime = ""; $("dFollowupTime").value = ""; }
     save(); render();
-    toast(this.value ? "المتابعة الجاية: " + fmtDate(this.value) : "اتلغى ميعاد المتابعة");
+    toast(this.value ? "المتابعة الجاية: " + followupWhen(c) : "اتلغى ميعاد المتابعة");
+  });
+  $("dFollowupTime").addEventListener("change", function(){
+    var c = byId(detailId);
+    if (!c) return;
+    c.followupTime = validTime(this.value);
+    if (c.followupTime && !c.followup) {
+      c.followup = todayISO();
+      $("dFollowup").value = c.followup;
+    }
+    save(); render();
+    toast(c.followup ? "المتابعة الجاية: " + followupWhen(c) : "اتلغى ميعاد المتابعة");
   });
   $("dEdit").addEventListener("click", function(){
     var c = byId(detailId);
@@ -1215,7 +1308,9 @@
     var head = ["الاسم","الموبايل","الإيميل","المرحلة","مهتم بـ","الميزانية","المصدر","المتابعة الجاية","ملحوظات"];
     var lines = [head.map(cell).join(",")];
     customers.forEach(function(c){
-      lines.push([c.name,c.phone,c.email,stageLabel(c.stage),c.interest,c.budget,c.source,c.followup,c.notes].map(cell).join(","));
+      lines.push([c.name,c.phone,c.email,stageLabel(c.stage),c.interest,c.budget,c.source,
+        c.followup ? c.followup + (validTime(c.followupTime) ? " " + c.followupTime : "") : "",
+        c.notes].map(cell).join(","));
     });
     downloadBlob("\uFEFF" + lines.join("\r\n"), "customers.csv", "text/csv;charset=utf-8");
     toast("نزل ملف العملاء CSV ✓");
@@ -1242,7 +1337,8 @@
           return {
             id: uid(), name: String(c.name), phone: latinDigits(c.phone || ""), email: c.email || "",
             stage: STAGES.some(function(s){ return s.id === c.stage; }) ? c.stage : "new",
-            followup: c.followup || "", interest: c.interest || "", budget: c.budget || "",
+            followup: c.followup || "", followupTime: validTime(c.followupTime),
+            interest: c.interest || "", budget: c.budget || "",
             source: c.source || "", notes: c.notes || "",
             createdAt: c.createdAt || Date.now(),
             logs: Array.isArray(c.logs) ? c.logs : []
