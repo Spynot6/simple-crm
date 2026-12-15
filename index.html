@@ -294,11 +294,112 @@
   }
   @media (max-width:640px){h1{font-size:1.65rem}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---- Embossed magnolia finish, after the tonal floral reference ----
+     Line-art blooms in the same wine family as the ground: clearest
+     around the title, barely-there behind the customer strips. */
+  html{background:#1d0308}
+  body{
+    overflow-x:clip;
+    background:
+      radial-gradient(1100px 680px at 88% -12%, rgba(133,28,45,.42), transparent 62%),
+      radial-gradient(900px 640px at -5% 108%, rgba(105,17,33,.4), transparent 56%),
+      radial-gradient(680px 460px at 52% 40%, rgba(82,11,24,.3), transparent 72%),
+      linear-gradient(165deg,#380811 0%, #2a050c 48%, #1d0308 100%);
+    background-attachment:fixed;
+  }
+  .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+  .floral-field{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    color:rgba(148,52,66,.5);
+  }
+  .floral-field svg{
+    position:absolute;display:block;
+    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.5)) drop-shadow(-1px -1px 0 rgba(255,205,185,.07));
+  }
+  .floral-field .f1{width:540px;top:-120px;inset-inline-start:-130px;opacity:.34}
+  .floral-field .f2{width:460px;top:30%;inset-inline-end:-190px;opacity:.26;transform:rotate(18deg)}
+  .floral-field .f3{width:620px;bottom:-210px;inset-inline-start:6%;opacity:.3;transform:rotate(-12deg)}
+  .floral-field .f4{width:330px;top:8%;inset-inline-end:15%;opacity:.18;transform:rotate(140deg)}
+  header.top{position:relative;isolation:isolate}
+  header.top>*:not(.header-floral){position:relative;z-index:1}
+  .header-floral{
+    position:absolute;z-index:0;pointer-events:none;
+    width:min(640px,96vw);height:auto;
+    top:-64px;inset-inline-start:-46px;
+    color:rgba(172,70,84,.62);opacity:.85;
+    filter:drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.55)) drop-shadow(-1px -1px 0 rgba(255,210,190,.09));
+  }
+  h1,.sub{text-shadow:0 1px 10px rgba(20,1,5,.65)}
+  /* Strips stay near-opaque and matte so the relief never fights the text. */
+  .mode-note,.notif-bar,.stat,.card,.due-item{
+    box-shadow:inset 0 1px 0 rgba(255,220,190,.07),inset 0 -18px 30px rgba(0,0,0,.15),var(--shadow);
+  }
+  .card{background:linear-gradient(160deg,rgba(255,214,170,.06),rgba(0,0,0,.18)),#45111b}
+  .empty{background:rgba(56,10,18,.82)}
+  @media (max-width:640px){
+    .floral-field .f1{width:380px;top:-90px;inset-inline-start:-120px;opacity:.28}
+    .floral-field .f2{width:340px;inset-inline-end:-170px;opacity:.2}
+    .floral-field .f3{width:440px;bottom:-170px;opacity:.24}
+    .floral-field .f4{display:none}
+    .header-floral{top:-52px;inset-inline-start:-70px;opacity:.7}
+  }
 </style>
 </head>
 <body>
+<!-- Hand-drawn magnolia relief: petals, leaves and branches reused at
+     different scales in the header and the page ground. -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="petal" d="M0 0 C-24-24-28-66 0-98 C28-66 24-24 0 0 Z"/>
+    <path id="leaf" d="M0 0 C-15-20-17-52 0-78 C17-52 15-20 0 0 Z M0-4 C1-28 1-52 0-74"/>
+    <g id="magnolia" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-8 18 C-58 48-96 54-142 38 M8 20 C54 52 96 58 140 42 M0 24 C-4 66-18 96-44 124"/>
+      <use href="#leaf" transform="translate(-52 34) rotate(-64) scale(.95)"/>
+      <use href="#leaf" transform="translate(54 36) rotate(64) scale(.95)"/>
+      <use href="#leaf" transform="translate(-16 62) rotate(-24) scale(.8)"/>
+      <use href="#leaf" transform="translate(20 64) rotate(28) scale(.8)"/>
+      <use href="#petal" transform="rotate(-58) scale(.82)"/>
+      <use href="#petal" transform="rotate(58) scale(.82)"/>
+      <use href="#petal" transform="rotate(-34) scale(.96)"/>
+      <use href="#petal" transform="rotate(34) scale(.96)"/>
+      <use href="#petal" transform="rotate(-12) scale(1.05)"/>
+      <use href="#petal" transform="rotate(12) scale(1.05)"/>
+      <use href="#petal" transform="rotate(-24) scale(.62)"/>
+      <use href="#petal" transform="rotate(24) scale(.62)"/>
+      <use href="#petal" transform="scale(.68)"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="-9" cy="-8" r="2.1"/><circle cx="0" cy="-13" r="2.1"/><circle cx="9" cy="-8" r="2.1"/>
+        <circle cx="-5" cy="-1" r="2.1"/><circle cx="5" cy="-1" r="2.1"/><circle cx="0" cy="-6" r="2.1"/>
+      </g>
+    </g>
+    <g id="sprig" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 130 C-18 70 16 10 0-60 C-10-105 4-140 26-168"/>
+      <use href="#leaf" transform="translate(-6 88) rotate(-58) scale(.85)"/>
+      <use href="#leaf" transform="translate(2 40) rotate(55) scale(.9)"/>
+      <use href="#leaf" transform="translate(-2 -14) rotate(-52) scale(.85)"/>
+      <use href="#leaf" transform="translate(4 -66) rotate(48) scale(.8)"/>
+      <use href="#petal" transform="translate(26 -164) rotate(18) scale(.42)"/>
+    </g>
+  </defs>
+</svg>
+<div class="floral-field" aria-hidden="true">
+  <svg class="f1" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
+  <svg class="f2" viewBox="-120 -200 240 360" focusable="false"><use href="#sprig"/></svg>
+  <svg class="f3" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
+  <svg class="f4" viewBox="-170 -140 340 290" focusable="false"><use href="#magnolia"/></svg>
+</div>
 <div class="wrap">
   <header class="top">
+    <svg class="header-floral" viewBox="0 0 620 220" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M618 150 C500 118 420 128 330 104 C240 80 150 92 40 66"/>
+        <path d="M470 128 C400 152 320 150 240 168"/>
+      </g>
+      <use href="#magnolia" transform="translate(512 104) scale(.92)"/>
+      <use href="#sprig" transform="translate(322 116) rotate(74) scale(.7)"/>
+      <use href="#magnolia" transform="translate(138 116) rotate(-16) scale(.46)" opacity=".55"/>
+    </svg>
     <div>
       <h1>CRM بسيط</h1>
       <p class="sub">تابع عملاءك ومراحل البيع والمتابعات من مكان واحد.</p>
